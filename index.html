@@ -58,7 +58,7 @@
             color: inherit;
         }
 
-        /* === THANH ĐIỀU HƯỚNG (ĐIỂM 1 + MENU GỘP) === */
+        /* === THANH ĐIỀU HƯỚNG === */
         nav {
             background: rgba(255, 247, 249, 0.92);
             backdrop-filter: blur(10px);
@@ -75,7 +75,6 @@
             box-shadow: 0 6px 24px rgba(184, 74, 111, 0.06);
         }
 
-        /* Khoanh tròn 1: Alo Nhu Speaking */
         .brand-logo {
             display: inline-flex;
             align-items: center;
@@ -136,23 +135,33 @@
             display: none;
             position: absolute;
             background: var(--white);
-            min-width: 220px;
-            box-shadow: 0 12px 28px rgba(184, 74, 111, 0.12);
+            min-width: 240px;
+            box-shadow: 0 12px 28px rgba(184, 74, 111, 0.14);
             border-radius: 16px;
             border: 1px solid var(--border-pink);
             top: 100%;
             left: 50%;
             transform: translateX(-50%);
-            padding: 8px 0;
+            padding: 10px 0;
             z-index: 2100;
         }
 
-        .dropdown:hover .dropdown-content {
+        .dropdown:hover .dropdown-content,
+        .dropdown:focus-within .dropdown-content {
             display: block;
         }
 
+        .dropdown-group-label {
+            padding: 6px 18px 2px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+        }
+
         .dropdown-content a {
-            padding: 10px 18px;
+            padding: 8px 18px;
             display: block;
             font-size: 0.92rem;
         }
@@ -161,7 +170,13 @@
             background: var(--pink-lightest);
         }
 
-        /* === HERO & HOA RƠI (KHÔNG HOLOGRAM, NỀN HỒNG PHẤN KEM SỮA) === */
+        .dropdown-divider {
+            height: 1px;
+            background: var(--border-pink);
+            margin: 6px 14px;
+        }
+
+        /* === HERO & HOA RƠI === */
         .hero {
             position: relative;
             background: linear-gradient(180deg, var(--pink-lightest) 0%, #FFFDFE 100%);
@@ -217,7 +232,6 @@
             align-items: center;
         }
 
-        /* Khoanh tròn 2: Handwriting + Bold thẳng đứng + Highlight + Dấu chấm than nhảy */
         .hero-display-title {
             margin: 0 0 22px 0;
             line-height: 1.1;
@@ -294,7 +308,6 @@
             }
         }
 
-        /* Khoanh tròn 3 */
         .hero-credentials {
             font-size: 1.12rem;
             font-weight: 600;
@@ -308,12 +321,22 @@
             margin-bottom: 24px;
         }
 
-        /* Khoanh tròn 4: CTA */
+        /* CTA: nút đăng ký trên, dòng dưới gồm nút lộ trình bên trái & nút hồ sơ bên phải */
         .hero-cta-group {
             display: flex;
-            flex-wrap: wrap;
+            flex-direction: column;
+            align-items: flex-start;
             gap: 14px;
+            max-width: 540px;
+        }
+
+        .hero-cta-row-bottom {
+            width: 100%;
+            display: flex;
             align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
         }
 
         .btn-primary-pink {
@@ -380,7 +403,6 @@
             display: block;
         }
 
-        /* Khoanh tròn 5: 4 trụ cột nổi bật ngay dưới Hero */
         .pillars-strip {
             margin-top: 38px;
             display: grid;
@@ -403,12 +425,13 @@
             font-size: 0.96rem;
             color: var(--text-main);
         }
+
         .pillar-item:nth-child(even) {
             background: var(--pink-lightest);
             border-color: var(--pink-vibrant);
         }
 
-        /* === NỘI DUNG CHÍNH BÊN DƯỚI === */
+        /* === NỘI DUNG CHÍNH === */
         .container {
             max-width: 1120px;
             margin: 0 auto;
@@ -417,6 +440,7 @@
 
         .section-block {
             margin-bottom: 64px;
+            scroll-margin-top: 86px;
         }
 
         .section-heading {
@@ -425,21 +449,140 @@
             color: var(--pink-punch);
         }
 
-        .highlight {
-            background: var(--pink-soft);
-            color: var(--text-main);
-            padding: 4px 10px;
-            border-radius: 8px;
-            font-weight: 600;
+        /* === 1. VỀ GIÁO VIÊN === */
+        .about-box {
+            background: var(--white);
+            border: 2px solid var(--border-pink);
+            border-radius: 32px;
+            padding: 40px 28px;
+            box-shadow: 0 12px 30px rgba(184, 74, 111, 0.06);
         }
 
-        /* Khóa học */
+        .eyebrow {
+            display: inline-block;
+            font-family: var(--font-logo);
+            font-weight: 700;
+            font-size: 0.8rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            background: var(--pink-soft);
+            color: var(--pink-punch);
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
+        .about-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 20px;
+            display: grid;
+            gap: 10px;
+        }
+
+        .about-list li {
+            position: relative;
+            padding: 10px 14px 10px 44px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-pink);
+            border-radius: 14px;
+        }
+
+        .about-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--pink-deep);
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .about-list li:nth-child(even)::before {
+            background: var(--pink-vibrant);
+            color: var(--text-main);
+        }
+
+        .about-statement {
+            background: var(--pink-lightest);
+            border-left: 5px solid var(--pink-vibrant);
+            border-radius: 16px;
+            padding: 16px 20px;
+            margin: 0 0 24px;
+        }
+
+        .about-statement .emph {
+            color: var(--pink-punch);
+            font-weight: 700;
+        }
+
+        .photo-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .photo-item {
+            margin: 0;
+        }
+
+        .photo-slot {
+            position: relative;
+            aspect-ratio: 4 / 3;
+            border-radius: 18px;
+            border: 2px dashed var(--pink-medium);
+            background: var(--pink-lightest);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 10px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            overflow: hidden;
+        }
+
+        .photo-item:nth-child(even) .photo-slot {
+            border-color: var(--pink-vibrant);
+        }
+
+        .photo-slot img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-item figcaption {
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        /* === 2. CÁC LỚP CỦA NHƯ === */
         .courses-box {
             background: var(--white);
             border: 2px solid var(--border-pink);
             border-radius: 32px;
             padding: 40px 28px;
             box-shadow: 0 12px 30px rgba(184, 74, 111, 0.06);
+        }
+
+        .class-group-title {
+            margin: 30px 0 14px;
+            font-size: 1.3rem;
+            padding-bottom: 8px;
+            border-bottom: 2px dashed var(--pink-medium);
         }
 
         .cards-row {
@@ -457,52 +600,114 @@
             flex-direction: column;
             justify-content: space-between;
             cursor: pointer;
-            transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+            transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
         }
 
         .course-card:hover {
-            transform: translateY(-6px);
             border-color: var(--pink-deep);
             background: var(--white);
         }
 
-        .explore-link {
-            margin-top: 16px;
-            font-weight: 700;
-            color: var(--pink-punch);
+        .sound-card {
+            box-shadow: 0 10px 24px rgba(184, 74, 111, 0.14), 0 5px 0 var(--pink-medium);
+            position: relative;
         }
 
-        /* Timeline & Bảng giá */
+        .sound-card:hover,
+        .sound-card:focus-visible {
+            transform: translateY(-8px);
+            box-shadow: 0 18px 34px rgba(184, 74, 111, 0.2), 0 5px 0 var(--pink-vibrant);
+            outline: none;
+        }
+
+        .explore-link {
+            margin-top: 16px;
+            display: inline-block;
+            font-weight: 700;
+            color: var(--pink-punch);
+            text-decoration: none;
+        }
+
+        .soon-badge {
+            display: inline-block;
+            background: var(--pink-soft);
+            color: var(--pink-punch);
+            font-weight: 700;
+            font-size: 0.78rem;
+            padding: 3px 12px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+
+        .soon-badge.chip {
+            background: var(--pink-medium);
+            color: var(--text-main);
+        }
+
+        /* Khung chi tiết lớp hiển thị ngay tại trang chủ khi bấm */
+        .course-detail-panel {
+            display: none;
+            margin-top: 24px;
+            background: var(--pink-lightest);
+            border: 2px solid var(--pink-deep);
+            border-radius: 24px;
+            padding: 26px 24px;
+            box-shadow: 0 10px 26px rgba(184, 74, 111, 0.08);
+        }
+
+        .course-detail-panel.active {
+            display: block;
+        }
+
+        .panel-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .btn-close-panel {
+            background: var(--white);
+            color: var(--pink-punch);
+            border: 1.5px solid var(--pink-deep);
+            border-radius: 999px;
+            padding: 6px 14px;
+            font-family: var(--font-body);
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
         .timeline-list {
             display: flex;
             flex-direction: column;
-            gap: 18px;
-            margin: 24px 0 36px;
+            gap: 14px;
+            margin: 18px 0 24px;
         }
 
         .step-card {
             background: var(--white);
             border-left: 6px solid var(--pink-deep);
-            border-radius: 18px;
-            padding: 22px 24px;
-            box-shadow: 0 6px 20px rgba(184, 74, 111, 0.06);
+            border-radius: 16px;
+            padding: 18px 20px;
+            box-shadow: 0 6px 18px rgba(184, 74, 111, 0.05);
         }
 
         .pricing-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-            gap: 22px;
-            margin-top: 24px;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+            margin-top: 14px;
         }
 
         .price-card {
             background: var(--white);
             border: 2px solid var(--border-pink);
-            border-radius: 24px;
-            padding: 26px;
+            border-radius: 20px;
+            padding: 20px;
             position: relative;
-            display: flex;
-            flex-direction: column;
         }
 
         .price-card.featured {
@@ -512,33 +717,33 @@
 
         .badge-tag {
             position: absolute;
-            top: -12px;
-            right: 20px;
+            top: -11px;
+            right: 16px;
             background: var(--pink-punch);
             color: var(--white);
-            font-size: 0.78rem;
+            font-size: 0.75rem;
             font-weight: 700;
-            padding: 4px 12px;
+            padding: 3px 10px;
             border-radius: 999px;
         }
 
         .price-num {
-            font-size: 1.65rem;
+            font-size: 1.45rem;
             font-weight: 700;
             color: var(--pink-punch);
-            margin: 12px 0;
+            margin: 10px 0;
         }
 
         .price-strike {
             text-decoration: line-through;
             color: #9e7b89;
-            font-size: 1rem;
+            font-size: 0.95rem;
             font-weight: 400;
             margin-right: 6px;
         }
 
         .price-sub {
-            font-size: 0.92rem;
+            font-size: 0.88rem;
             color: var(--text-muted);
             font-weight: 600;
         }
@@ -546,15 +751,177 @@
         .benefit-list {
             list-style: none;
             padding: 0;
-            margin: 16px 0 0;
-            font-size: 0.94rem;
+            margin: 12px 0 0;
+            font-size: 0.92rem;
         }
 
         .benefit-list li {
-            margin-bottom: 8px;
+            margin-bottom: 6px;
         }
 
-        /* Portfolio cards & Gallery */
+        /* === 3. QUY TRÌNH 3 BƯỚC === */
+        .process-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            align-items: start;
+        }
+
+        .process-step {
+            position: relative;
+            background: var(--white);
+            border: 2px solid var(--pink-medium);
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(184, 74, 111, 0.08);
+        }
+
+        .process-step:nth-child(2) {
+            border-color: var(--pink-vibrant);
+        }
+
+        .process-step:not(:last-child)::after {
+            content: "➜";
+            position: absolute;
+            right: -32px;
+            top: 16px;
+            color: var(--pink-deep);
+            font-size: 1.4rem;
+        }
+
+        .process-step summary {
+            list-style: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 18px;
+            font-family: var(--font-head);
+            font-weight: 600;
+            font-size: 1.12rem;
+            color: var(--pink-punch);
+        }
+
+        .process-step summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .step-num {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--pink-deep);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-logo);
+            font-size: 0.95rem;
+            flex: none;
+        }
+
+        .process-step:nth-child(2) .step-num {
+            background: var(--pink-vibrant);
+            color: var(--text-main);
+        }
+
+        .step-chevron {
+            margin-left: auto;
+            transition: transform 0.2s ease;
+        }
+
+        .process-step[open] .step-chevron {
+            transform: rotate(180deg);
+        }
+
+        .step-body {
+            padding: 0 18px 18px;
+            font-size: 0.95rem;
+        }
+
+        .step-body ul {
+            margin: 0 0 14px;
+            padding-left: 20px;
+        }
+
+        .mini-photos {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .mini-slot,
+        .video-slot,
+        .feedback-photo-slot {
+            position: relative;
+            border: 2px dashed var(--pink-medium);
+            background: var(--pink-lightest);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            overflow: hidden;
+        }
+
+        .mini-slot {
+            aspect-ratio: 16 / 9;
+            border-radius: 12px;
+        }
+
+        .mini-slot img,
+        .video-slot video,
+        .video-slot iframe,
+        .feedback-photo-slot img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border: 0;
+        }
+
+        /* === 4. VIDEO HỌC VIÊN === */
+        .video-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .video-slot {
+            aspect-ratio: 16 / 9;
+            border-radius: 18px;
+        }
+
+        .video-slot:nth-child(even) {
+            border-color: var(--pink-vibrant);
+        }
+
+        /* === 5. HỌC VIÊN NÓI GÌ VỀ LỚP? (6 HÌNH ẢNH) === */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .feedback-photo-card {
+            background: var(--white);
+            border: 1.5px solid var(--border-pink);
+            border-radius: 20px;
+            padding: 12px;
+            box-shadow: 0 6px 20px rgba(184, 74, 111, 0.05);
+        }
+
+        .feedback-photo-slot {
+            aspect-ratio: 4 / 3;
+            border-radius: 14px;
+        }
+
+        .feedback-photo-card:nth-child(even) .feedback-photo-slot {
+            border-color: var(--pink-vibrant);
+        }
+
+        /* === HỒ SƠ CHUYÊN MÔN === */
         .info-card {
             background: var(--white);
             border: 1.5px solid var(--border-pink);
@@ -567,12 +934,6 @@
         .grid-2 {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 22px;
-        }
-
-        .grid-3 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 22px;
         }
 
@@ -597,7 +958,59 @@
             display: block;
         }
 
-        /* FAQ */
+        /* === 6. KẾT NỐI VỚI NHƯ QUA === */
+        .contact-box {
+            background: var(--white);
+            border: 2px dashed var(--pink-deep);
+            border-radius: 28px;
+            padding: 36px 24px;
+            text-align: center;
+        }
+
+        .contact-table {
+            width: 100%;
+            max-width: 760px;
+            margin: 22px auto 0;
+            border-collapse: separate;
+            border-spacing: 0 10px;
+            text-align: left;
+        }
+
+        .contact-table th,
+        .contact-table td {
+            background: var(--card-bg);
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-pink);
+            border-bottom: 1px solid var(--border-pink);
+            vertical-align: middle;
+        }
+
+        .contact-table th {
+            border-left: 1px solid var(--border-pink);
+            border-radius: 14px 0 0 14px;
+            white-space: nowrap;
+        }
+
+        .contact-table td:last-child {
+            border-right: 1px solid var(--border-pink);
+            border-radius: 0 14px 14px 0;
+            text-align: right;
+        }
+
+        .contact-table tr.zalo-row th,
+        .contact-table tr.zalo-row td {
+            background: var(--pink-soft);
+        }
+
+        .contact-table .btn-primary-pink,
+        .contact-table .btn-secondary-pink {
+            display: inline-block;
+            padding: 8px 18px;
+            font-size: 0.9rem;
+            box-shadow: none;
+        }
+
+        /* === 7. CÁC CÂU HỎI THƯỜNG GẶP (FAQ) === */
         .faq-item {
             background: var(--white);
             border: 1.5px solid var(--border-pink);
@@ -628,21 +1041,12 @@
             display: block;
         }
 
-        /* Chuyển đổi tab view mượt cho từng trang gộp */
         .view-section {
             display: none;
         }
 
         .view-section.active {
             display: block;
-        }
-
-        .contact-box {
-            background: var(--white);
-            border: 2px dashed var(--pink-deep);
-            border-radius: 28px;
-            padding: 36px 24px;
-            text-align: center;
         }
 
         footer {
@@ -654,66 +1058,27 @@
             background: var(--pink-lightest);
         }
 
-        /* === 1. VỀ GIÁO VIÊN === */
-        .about-box { background: var(--white); border: 2px solid var(--border-pink); border-radius: 32px; padding: 40px 28px; box-shadow: 0 12px 30px rgba(184, 74, 111, 0.06); }
-        .eyebrow { display: inline-block; font-family: var(--font-logo); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; background: var(--pink-soft); color: var(--pink-punch); padding: 4px 12px; border-radius: 999px; margin-bottom: 12px; }
-        .about-list { list-style: none; padding: 0; margin: 0 0 20px; display: grid; gap: 10px; }
-        .about-list li { position: relative; padding: 10px 14px 10px 44px; background: var(--card-bg); border: 1px solid var(--border-pink); border-radius: 14px; }
-        .about-list li::before { content: "✓"; position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 22px; height: 22px; border-radius: 50%; background: var(--pink-deep); color: #fff; font-size: 0.75rem; font-weight: 700; display: flex; align-items: center; justify-content: center; }
-        .about-list li:nth-child(even)::before { background: var(--pink-vibrant); color: var(--text-main); }
-        .about-statement { background: var(--pink-lightest); border-left: 5px solid var(--pink-vibrant); border-radius: 16px; padding: 16px 20px; margin: 0 0 24px; }
-        .about-statement .emph { color: var(--pink-punch); font-weight: 700; }
-        .photo-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-        .photo-item { margin: 0; }
-        .photo-slot { position: relative; aspect-ratio: 4 / 3; border-radius: 18px; border: 2px dashed var(--pink-medium); background: var(--pink-lightest); display: flex; align-items: center; justify-content: center; text-align: center; padding: 10px; color: var(--text-muted); font-size: 0.85rem; overflow: hidden; }
-        .photo-item:nth-child(even) .photo-slot { border-color: var(--pink-vibrant); }
-        .photo-slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-        .photo-item figcaption { text-align: center; font-size: 0.85rem; font-weight: 600; margin-top: 8px; }
+        .back-top {
+            display: inline-block;
+            margin-bottom: 14px;
+            padding: 8px 20px;
+            font-size: 0.9rem;
+        }
 
-        /* === 2. CÁC LỚP: thẻ nổi + chia nhóm === */
-        .class-group-title { margin: 30px 0 14px; font-size: 1.3rem; padding-bottom: 8px; border-bottom: 2px dashed var(--pink-medium); }
-        .sound-card { box-shadow: 0 10px 24px rgba(184, 74, 111, 0.12), 0 4px 0 var(--pink-medium); position: relative; }
-        .sound-card:hover, .sound-card:focus-visible { transform: translateY(-8px); box-shadow: 0 18px 34px rgba(184, 74, 111, 0.18), 0 4px 0 var(--pink-vibrant); outline: none; }
-        .sound-card.is-soon { cursor: not-allowed; opacity: 0.88; }
-        .sound-card.is-soon:hover { transform: translateY(-3px); }
-        .soon-badge { display: inline-block; background: var(--pink-soft); color: var(--pink-punch); font-weight: 700; font-size: 0.78rem; padding: 3px 12px; border-radius: 999px; margin-bottom: 8px; }
-        .soon-badge.chip { background: var(--pink-medium); color: var(--text-main); }
-        .sound-toggle { position: fixed; left: 16px; bottom: 16px; z-index: 3000; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--pink-deep); background: var(--white); font-size: 1.2rem; cursor: pointer; box-shadow: 0 6px 16px rgba(184, 74, 111, 0.2); }
-
-        /* === 3. QUY TRÌNH 3 BƯỚC (dropdown) === */
-        .process-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; align-items: start; }
-        .process-step { position: relative; background: var(--white); border: 2px solid var(--pink-medium); border-radius: 20px; box-shadow: 0 8px 20px rgba(184, 74, 111, 0.08); }
-        .process-step:nth-child(2) { border-color: var(--pink-vibrant); }
-        .process-step:not(:last-child)::after { content: "➜"; position: absolute; right: -32px; top: 16px; color: var(--pink-deep); font-size: 1.4rem; }
-        .process-step summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 16px 18px; font-family: var(--font-head); font-weight: 600; font-size: 1.12rem; color: var(--pink-punch); }
-        .process-step summary::-webkit-details-marker { display: none; }
-        .step-num { width: 34px; height: 34px; border-radius: 50%; background: var(--pink-deep); color: #fff; display: flex; align-items: center; justify-content: center; font-family: var(--font-logo); font-size: 0.95rem; flex: none; }
-        .process-step:nth-child(2) .step-num { background: var(--pink-vibrant); color: var(--text-main); }
-        .step-chevron { margin-left: auto; transition: transform 0.2s ease; }
-        .process-step[open] .step-chevron { transform: rotate(180deg); }
-        .step-body { padding: 0 18px 18px; font-size: 0.95rem; }
-        .step-body ul { margin: 0 0 14px; padding-left: 20px; }
-        .mini-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-        .mini-slot, .video-slot { position: relative; border: 2px dashed var(--pink-medium); background: var(--pink-lightest); display: flex; align-items: center; justify-content: center; text-align: center; color: var(--text-muted); font-size: 0.85rem; overflow: hidden; }
-        .mini-slot { aspect-ratio: 16 / 9; border-radius: 12px; }
-        .mini-slot img, .video-slot video, .video-slot iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
-
-        /* === 4. VIDEO HỌC VIÊN === */
-        .video-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-        .video-slot { aspect-ratio: 16 / 9; border-radius: 18px; }
-        .video-slot:nth-child(even) { border-color: var(--pink-vibrant); }
-
-        /* === 5. FEEDBACK: ô trống === */
-        .info-card.placeholder { border-style: dashed; border-color: var(--pink-medium); background: var(--pink-lightest); color: var(--text-muted); }
-
-        /* === 6. BẢNG LIÊN HỆ === */
-        .contact-table { width: 100%; max-width: 760px; margin: 22px auto 0; border-collapse: separate; border-spacing: 0 10px; text-align: left; }
-        .contact-table th, .contact-table td { background: var(--card-bg); padding: 12px 16px; border-top: 1px solid var(--border-pink); border-bottom: 1px solid var(--border-pink); vertical-align: middle; }
-        .contact-table th { border-left: 1px solid var(--border-pink); border-radius: 14px 0 0 14px; white-space: nowrap; }
-        .contact-table td:last-child { border-right: 1px solid var(--border-pink); border-radius: 0 14px 14px 0; text-align: right; }
-        .contact-table tr.zalo-row th, .contact-table tr.zalo-row td { background: var(--pink-soft); }
-        .contact-table .btn-primary-pink, .contact-table .btn-secondary-pink { display: inline-block; padding: 8px 18px; font-size: 0.9rem; box-shadow: none; }
-        .back-top { display: inline-block; margin-bottom: 14px; padding: 8px 20px; font-size: 0.9rem; }
+        .sound-toggle {
+            position: fixed;
+            left: 16px;
+            bottom: 16px;
+            z-index: 3000;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 2px solid var(--pink-deep);
+            background: var(--white);
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(184, 74, 111, 0.2);
+        }
 
         @media (max-width: 900px) {
             .hero-top-grid {
@@ -725,12 +1090,17 @@
                 border-top: 4px solid var(--pink-deep);
             }
             .hero-cta-group {
+                align-items: center;
+                max-width: none;
+            }
+            .hero-cta-row-bottom {
                 justify-content: center;
             }
             .pillars-strip {
                 grid-template-columns: repeat(2, 1fr);
             }
-            .gallery-grid {
+            .gallery-grid,
+            .grid-3 {
                 grid-template-columns: repeat(2, 1fr);
             }
             .process-row {
@@ -753,20 +1123,47 @@
         @media (max-width: 560px) {
             .pillars-strip,
             .gallery-grid,
-            .photo-row {
+            .photo-row,
+            .grid-3 {
                 grid-template-columns: 1fr;
             }
-            .about-box { padding: 28px 18px; }
-            .contact-table, .contact-table tbody, .contact-table tr, .contact-table th, .contact-table td { display: block; width: 100%; }
-            .contact-table tr { margin-bottom: 12px; border: 1px solid var(--border-pink); border-radius: 14px; overflow: hidden; background: var(--card-bg); }
-            .contact-table th, .contact-table td, .contact-table td:last-child { border: 0; border-radius: 0; text-align: left; background: transparent; padding: 8px 14px; }
-            .contact-table tr.zalo-row { background: var(--pink-soft); }
+            .about-box,
+            .courses-box {
+                padding: 28px 18px;
+            }
+            .contact-table,
+            .contact-table tbody,
+            .contact-table tr,
+            .contact-table th,
+            .contact-table td {
+                display: block;
+                width: 100%;
+            }
+            .contact-table tr {
+                margin-bottom: 12px;
+                border: 1px solid var(--border-pink);
+                border-radius: 14px;
+                overflow: hidden;
+                background: var(--card-bg);
+            }
+            .contact-table th,
+            .contact-table td,
+            .contact-table td:last-child {
+                border: 0;
+                border-radius: 0;
+                text-align: left;
+                background: transparent;
+                padding: 8px 14px;
+            }
+            .contact-table tr.zalo-row {
+                background: var(--pink-soft);
+            }
         }
     </style>
 </head>
 <body>
 
-<!-- ĐIỂM 1: Alo Nhu Speaking + Thanh điều hướng -->
+<!-- THANH ĐIỀU HƯỚNG: Trang chủ - Khóa học - Hồ sơ chuyên môn - FAQ - Liên hệ -->
 <nav>
     <a href="#home" onclick="switchView('home')" class="brand-logo">
         <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-4 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M8 9.5v1M12 7.5v5M16 9.5v1"/></svg>
@@ -778,18 +1175,22 @@
         <li class="dropdown">
             <a href="#courses" onclick="switchView('home', 'courses')">Khóa học ▾</a>
             <div class="dropdown-content">
-                <a onclick="switchView('class11')">Lớp 1:1</a>
-                <a onclick="switchView('class14')">Lớp nhóm 1:4</a>
-                <a onclick="switchView('coaching')">Coaching</a>
+                <div class="dropdown-group-label">Lớp giao tiếp</div>
+                <a onclick="openCourseInline('class11')">Lớp 1:1</a>
+                <a onclick="openCourseInline('class16-comm')">Lớp nhóm 1:6</a>
+                <div class="dropdown-divider"></div>
+                <div class="dropdown-group-label">Lớp IPA</div>
+                <a onclick="openCourseInline('ipa16')">Lớp IPA 1:6</a>
+                <a onclick="openCourseInline('self-study')">Lớp tự học</a>
             </div>
         </li>
-        <li><a onclick="switchView('portfolio')">Hồ sơ &amp; Portfolio</a></li>
-        <li><a onclick="switchView('faq')">FAQ</a></li>
+        <li><a onclick="switchView('portfolio')">Hồ sơ chuyên môn</a></li>
+        <li><a onclick="switchView('home', 'faq')">FAQ</a></li>
         <li><a onclick="switchView('home', 'contact-section')">Liên hệ</a></li>
     </ul>
 </nav>
 
-<!-- HERO CHUNG (ĐIỂM 2, 3, 4, 5 + HOA RƠI TRÊN NỀN HỒNG PHẤN KEM SỮA) -->
+<!-- HERO -->
 <header class="hero" id="home">
     <div id="petal-container"></div>
 
@@ -802,7 +1203,6 @@
             </div>
 
             <div>
-                <!-- ĐIỂM 2: Handwriting + Bold thẳng đứng + Highlight + Dấu chấm than nhảy -->
                 <h1 class="hero-display-title">
                     <span class="handwriting-line">
                         Let's speak
@@ -818,27 +1218,26 @@
                     </span>
                 </h1>
 
-                <!-- ĐIỂM 3 -->
                 <div class="hero-credentials">
                     Giáo viên phát âm - giao tiếp ứng dụng, IELTS 7.5 (7.5 speaking), cử nhân ngôn ngữ Anh
                 </div>
 
-                <!-- ĐIỂM 4: CTA -->
                 <div class="hero-cta-group">
                     <a href="#contact-section" onclick="switchView('home', 'contact-section')" class="btn-primary-pink">
                         Đăng ký tư vấn &amp; test đầu vào →
                     </a>
-                    <button type="button" onclick="switchView('class11')" class="btn-secondary-pink">
-                        Xem lộ trình lớp học
-                    </button>
-                    <button type="button" onclick="switchView('portfolio')" class="btn-secondary-pink">
-                        Xem Teaching Portfolio
-                    </button>
+                    <div class="hero-cta-row-bottom">
+                        <button type="button" onclick="switchView('home', 'courses')" class="btn-secondary-pink">
+                            Xem lộ trình lớp học
+                        </button>
+                        <button type="button" onclick="switchView('portfolio')" class="btn-secondary-pink">
+                            Xem hồ sơ chuyên môn
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <!-- ĐIỂM 5: 4 điểm thế mạnh -->
         <div class="pillars-strip">
             <div class="pillar-item">Phát âm - IPA chuyên sâu</div>
             <div class="pillar-item">Giao tiếp ứng dụng</div>
@@ -871,23 +1270,23 @@
             </div>
         </section>
 
-        <!-- 2. CÁC LỚP CỦA NHƯ -->
+        <!-- 2. CÁC LỚP CỦA NHƯ (MỞ TRỰC TIẾP NGAY TẠI TRANG CHỦ) -->
         <section id="courses" class="section-block courses-box">
             <h2 style="text-align: center;">2. Các lớp của Như</h2>
 
             <h3 class="class-group-title">🗣️ Lớp giao tiếp</h3>
             <div class="cards-row">
-                <div class="course-card sound-card" tabindex="0" role="link" onclick="switchView('class11')">
+                <div class="course-card sound-card" tabindex="0" role="button" onclick="openCourseInline('class11')">
                     <div>
                         <h3>Lớp 1:1</h3>
                         <p>Lộ trình cá nhân hóa theo mục tiêu và nhịp học của riêng bạn, kèm theo dõi sát sao từng buổi.</p>
                     </div>
                     <span class="explore-link">Xem chi tiết &amp; học phí →</span>
                 </div>
-                <div class="course-card sound-card" tabindex="0" role="link" onclick="switchView('class14')">
+                <div class="course-card sound-card" tabindex="0" role="button" onclick="openCourseInline('class16-comm')">
                     <div>
-                        <h3>Lớp nhóm 1:4</h3>
-                        <p>Học cùng nhóm nhỏ 4 người, có đồng đội luyện nói mỗi ngày, chi phí linh hoạt và nhiều tương tác.</p>
+                        <h3>Lớp nhóm 1:6</h3>
+                        <p>Học cùng nhóm nhỏ 6 người, có đồng đội luyện nói đều đặn, chi phí linh hoạt và nhiều tương tác.</p>
                     </div>
                     <span class="explore-link">Xem chi tiết &amp; học phí →</span>
                 </div>
@@ -895,25 +1294,35 @@
 
             <h3 class="class-group-title">🔤 Lớp IPA</h3>
             <div class="cards-row">
-                <div class="course-card sound-card" tabindex="0" role="link" onclick="switchView('home', 'contact-section')">
+                <div class="course-card sound-card" tabindex="0" role="button" onclick="openCourseInline('ipa16')">
                     <div>
                         <span class="soon-badge chip">8 buổi</span>
                         <h3>Lớp IPA 1:6</h3>
                         <p>Lớp nhóm nhỏ 6 người, 8 buổi tập trung vào bảng phiên âm quốc tế (IPA) và phát âm.</p>
                     </div>
-                    <span class="explore-link">Nhắn Như để đăng ký →</span>
+                    <span class="explore-link">Xem chi tiết &amp; học phí →</span>
                 </div>
-                <div class="course-card sound-card is-soon" tabindex="0" aria-disabled="true">
+                <div class="course-card sound-card" tabindex="0" role="button" onclick="openCourseInline('self-study')">
                     <div>
                         <span class="soon-badge">Coming soon</span>
                         <h3>Lớp tự học</h3>
-                        <p>Sắp ra mắt.</p>
+                        <p>Chương trình tự học nền tảng phát âm &amp; giao tiếp — bấm để xem thông tin chi tiết.</p>
                     </div>
+                    <span class="explore-link">Xem chi tiết &amp; học phí →</span>
                 </div>
+            </div>
+
+            <!-- KHU VỰC HIỂN THỊ NỘI DUNG LỚP NGAY TẠI CHỖ (KHÔNG TÁCH PAGE RIÊNG) -->
+            <div id="course-detail-panel" class="course-detail-panel" aria-live="polite">
+                <div class="panel-header-row">
+                    <h3 id="panel-title" style="margin: 0; font-size: 1.5rem;">Chi tiết khóa học</h3>
+                    <button type="button" class="btn-close-panel" onclick="closeCourseInline()">Thu gọn ✕</button>
+                </div>
+                <div id="panel-body"></div>
             </div>
         </section>
 
-        <!-- 3. LỚP VẬN HÀNH THẾ NÀO? -->
+        <!-- 3. HỌC VIÊN SẼ HỌC TẬP THẾ NÀO? -->
         <section id="how-it-works" class="section-block">
             <h2 class="section-heading">3. Học viên sẽ học tập thế nào?</h2>
             <div class="process-row">
@@ -974,36 +1383,30 @@
             </div>
         </section>
 
-        <!-- 5. HỌC VIÊN NÓI GÌ? -->
+        <!-- 5. HỌC VIÊN NÓI GÌ VỀ LỚP? (6 HÌNH ẢNH) -->
         <section id="feedback" class="section-block">
             <h2 class="section-heading">5. Học viên nói gì về lớp?</h2>
             <div class="grid-3">
-                <div class="info-card">
-                    <p style="font-style: italic;">"Anh cảm ơn cô, nhờ cô mà anh mới dám mở miệng để nói như hôm nay. Chứ hai tháng trước thật sự anh không có cái can đảm này."</p>
-                    <strong>Nguyên (Lớp 1:1)</strong>
+                <div class="feedback-photo-card">
+                    <div class="feedback-photo-slot"><span>🖼️ Chèn ảnh feedback 1</span><img src="images/feedback-1.jpg" alt="Feedback học viên 1" loading="lazy" onerror="this.remove()"></div>
                 </div>
-                <div class="info-card">
-                    <p style="font-style: italic;">"Em cảm thấy mình đọc trơn tru hơn hẳn. Đi học gặp mấy chữ tiếng Anh em tự tin đọc nó hơn, dù nhiều cái hong đúng."</p>
-                    <strong>Ngọc (Lớp GTO-01)</strong>
+                <div class="feedback-photo-card">
+                    <div class="feedback-photo-slot"><span>🖼️ Chèn ảnh feedback 2</span><img src="images/feedback-2.jpg" alt="Feedback học viên 2" loading="lazy" onerror="this.remove()"></div>
                 </div>
-                <div class="info-card">
-                    <p style="font-style: italic;">"Cám ơn Như vì 5 tháng đồng hành vừa qua. Thời gian duy trì học tiếng anh dài nhất từ trước đến giờ của chị..."</p>
-                    <strong>Phụng (Lớp GTO-02)</strong>
+                <div class="feedback-photo-card">
+                    <div class="feedback-photo-slot"><span>🖼️ Chèn ảnh feedback 3</span><img src="images/feedback-3.jpg" alt="Feedback học viên 3" loading="lazy" onerror="this.remove()"></div>
                 </div>
-                <div class="info-card placeholder">
-                    <p style="font-style: italic;">💬 Chèn feedback học viên</p>
-                    <strong>Tên (Lớp …)</strong>
+                <div class="feedback-photo-card">
+                    <div class="feedback-photo-slot"><span>🖼️ Chèn ảnh feedback 4</span><img src="images/feedback-4.jpg" alt="Feedback học viên 4" loading="lazy" onerror="this.remove()"></div>
                 </div>
-                <div class="info-card placeholder">
-                    <p style="font-style: italic;">💬 Chèn feedback học viên</p>
-                    <strong>Tên (Lớp …)</strong>
+                <div class="feedback-photo-card">
+                    <div class="feedback-photo-slot"><span>🖼️ Chèn ảnh feedback 5</span><img src="images/feedback-5.jpg" alt="Feedback học viên 5" loading="lazy" onerror="this.remove()"></div>
                 </div>
-                <div class="info-card placeholder">
-                    <p style="font-style: italic;">💬 Chèn feedback học viên</p>
-                    <strong>Tên (Lớp …)</strong>
+                <div class="feedback-photo-card">
+                    <div class="feedback-photo-slot"><span>🖼️ Chèn ảnh feedback 6</span><img src="images/feedback-6.jpg" alt="Feedback học viên 6" loading="lazy" onerror="this.remove()"></div>
                 </div>
             </div>
-            <div style="text-align: center; margin-top: 20px;">
+            <div style="text-align: center; margin-top: 24px;">
                 <a href="https://drive.google.com/drive/folders/157h4_QS5YxkG-CPpogVGc9l9jcQsJJ-D?usp=drive_link" target="_blank" class="btn-secondary-pink">
                     Xem thêm phản hồi học viên trên Google Drive →
                 </a>
@@ -1011,7 +1414,7 @@
         </section>
 
         <!-- 6. KẾT NỐI VỚI NHƯ QUA -->
-        <section id="contact-section" class="contact-box">
+        <section id="contact-section" class="section-block contact-box">
             <h2>6. Kết nối với Như qua:</h2>
             <p>Nhắn trực tiếp cho Như để nhận tư vấn lộ trình phù hợp và đặt lịch kiểm tra đầu vào.</p>
             <table class="contact-table">
@@ -1042,134 +1445,40 @@
                         <td><a href="https://linkedin.com/in/qnhutrg" target="_blank" class="btn-secondary-pink">Mở</a></td>
                     </tr>
                 </tbody>
-           
+            </table>
+            <div id="zalo-qr" style="margin-top: 20px;">
+                <p style="margin-bottom: 10px; font-weight: 600;">Danh thiếp Zalo của Quỳnh Như:</p>
+                <img src="images/zalo.png" alt="Zalo QR Quỳnh Như" style="width: 190px; height: auto; border-radius: 16px; border: 2px solid var(--border-pink);">
+            </div>
+        </section>
+
+        <!-- 7. CÁC CÂU HỎI THƯỜNG GẶP (FAQ) SHOWCASE NGAY DƯỚI TRANG CHỦ -->
+        <section id="faq" class="section-block">
+            <h2 class="section-heading">7. Các câu hỏi thường gặp (FAQ)</h2>
+
+            <div class="faq-item open" onclick="this.classList.toggle('open')">
+                <div class="faq-q"><span>1. Lộ trình học kéo dài bao lâu?</span><span>+</span></div>
+                <div class="faq-a">Lộ trình lớp nhóm kéo dài theo từng khóa (ví dụ lớp IPA 8 buổi hoặc lớp giao tiếp theo kỳ), còn lớp 1:1 dao động 3–6 tháng+ tùy năng lực đầu vào và mục tiêu cá nhân của bạn.</div>
+            </div>
+
+            <div class="faq-item" onclick="this.classList.toggle('open')">
+                <div class="faq-q"><span>2. Có thể đóng học phí theo tháng không?</span><span>+</span></div>
+                <div class="faq-a">Có. Như hỗ trợ đóng theo tháng hoặc chia đợt để bạn dễ xoay xở tài chính mà không bị áp lực.</div>
+            </div>
+
+            <div class="faq-item" onclick="this.classList.toggle('open')">
+                <div class="faq-q"><span>3. Nghỉ học thì được hỗ trợ thế nào?</span><span>+</span></div>
+                <div class="faq-a">Với lớp 1:1, bạn được hỗ trợ điều chỉnh lịch học phù hợp thỏa thuận. Với lớp nhóm, bạn có bản ghi/tóm tắt nội dung buổi học và được hỗ trợ ôn tập trước buổi tiếp theo.</div>
+            </div>
+
+            <div class="faq-item" onclick="this.classList.toggle('open')">
+                <div class="faq-q"><span>4. Mất gốc tiếng Anh có tham gia được không?</span><span>+</span></div>
+                <div class="faq-a">Được. Lộ trình bắt đầu từ nền tảng phát âm (IPA) và phản xạ cơ bản để bạn lấy lại sự tự tin từng bước.</div>
             </div>
         </section>
     </div>
 
-    <!-- VIEW 2: LỚP 1:1 -->
-    <div id="view-class11" class="view-section">
-        <button type="button" onclick="switchView('home')" class="btn-secondary-pink" style="margin-bottom: 20px;">← Quay lại trang chủ</button>
-        <h2>Lớp học 1:1 (Cá nhân hoá)</h2>
-        <p><span class="highlight">Lộ trình 3–6 tháng+ thiết kế theo trình độ, mục tiêu và tốc độ tiếp thu của từng học viên.</span></p>
-
-        <div class="timeline-list">
-            <div class="step-card">
-                <h4>1. Phát âm cơ bản (6–12 buổi)</h4>
-                <p>Nắm vững bảng IPA, trọng âm, ngữ điệu và cách tự rèn phát âm chuẩn xác với nguồn học liệu phù hợp.</p>
-            </div>
-            <div class="step-card">
-                <h4>2. Phản xạ (6–8 buổi)</h4>
-                <p>Luyện phản xạ nghe - nói qua từ khóa, cụm từ (collocations), thành ngữ (idioms) và cấu trúc câu thông dụng.</p>
-            </div>
-            <div class="step-card">
-                <h4>3. Giao tiếp (10–20 buổi)</h4>
-                <p>Thực hành nói theo chủ đề đời sống - công việc, tăng sự tự tin và chuyển dần sang các buổi freetalk thực tế.</p>
-            </div>
-        </div>
-
-        <h2 class="section-heading">Học phí lớp 1:1</h2>
-        <div class="pricing-grid">
-            <div class="price-card">
-                <h3>Gói "Bạn mới"</h3>
-                <div class="price-num">3.000.000đ <span class="price-sub">/ tháng (~8 buổi)</span></div>
-                <p>Phù hợp để củng cố nền tảng hoặc đi lộ trình ngắn hạn, linh hoạt từng tháng.</p>
-                <ul class="benefit-list">
-                    <li>• Tặng 01 buổi coaching 1:1 (45')</li>
-                    <li>• Thanh toán theo từng tháng</li>
-                </ul>
-            </div>
-
-            <div class="price-card featured">
-                <span class="badge-tag">Đề xuất</span>
-                <h3>Gói "Bạn thân"</h3>
-                <div class="price-num">8.400.000đ <span class="price-sub">(3 tháng / ~24 buổi)</span></div>
-                <p>Phù hợp cho người muốn duy trì nhịp học đều đặn và có người đồng hành luyện nói sát sao.</p>
-                <ul class="benefit-list">
-                    <li>• Tặng 02 buổi coaching 1:1 (45')</li>
-                    <li>• Chia 2 đợt thanh toán linh hoạt</li>
-                </ul>
-            </div>
-
-            <div class="price-card">
-                <h3>Gói "Bạn tâm giao"</h3>
-                <div class="price-num">13.000.000đ <span class="price-sub">(5 tháng+ / ~40 buổi+)</span></div>
-                <p>Dành cho người cần xây lại từ đầu hoặc đi lộ trình dài hơi để vững phát âm, phản xạ và giao tiếp.</p>
-                <ul class="benefit-list">
-                    <li>• Tặng 03 buổi coaching 1:1 (45')</li>
-                    <li>• Chia 3 đợt thanh toán linh hoạt</li>
-                </ul>
-            </div>
-        </div>
-    </div>
-
-    <!-- VIEW 3: LỚP NHÓM 1:4 -->
-    <div id="view-class14" class="view-section">
-        <button type="button" onclick="switchView('home')" class="btn-secondary-pink" style="margin-bottom: 20px;">← Quay lại trang chủ</button>
-        <h2>Lớp nhóm 1:4 (6 tháng / 48 buổi)</h2>
-        <p><span class="highlight">Học nhóm nhỏ 4 người giúp có đồng đội cùng tiến bộ, luyện nói sôi nổi và chia sẻ chi phí hợp lý.</span></p>
-
-        <div class="timeline-list">
-            <div class="step-card">
-                <h4>1. Phát âm cơ bản (12 buổi)</h4>
-                <p>Làm chủ bảng IPA, trọng âm, ngữ điệu và thói quen tự sửa âm đúng cách.</p>
-            </div>
-            <div class="step-card">
-                <h4>2. Phản xạ (10 buổi)</h4>
-                <p>Luyện phản xạ qua câu chuyện, từ khóa, collocations và idioms ứng dụng hằng ngày.</p>
-            </div>
-            <div class="step-card">
-                <h4>3. Giao tiếp (26 buổi)</h4>
-                <p>Luyện nói theo chủ đề cá nhân, công việc và tình huống thực tế để tăng sự tự tin khi giao tiếp.</p>
-            </div>
-        </div>
-
-        <h2 class="section-heading">Học phí lớp 1:4 (Học phí gốc toàn khóa: 9.000.000đ)</h2>
-        <div class="pricing-grid">
-            <div class="price-card">
-                <h3>Gói "Bạn đời"</h3>
-                <div class="price-num"><span class="price-strike">9.000.000đ</span> 8.100.000đ</div>
-                <p>Cam kết đi trọn khóa 48 buổi với mức ưu đãi 10%.</p>
-                <ul class="benefit-list">
-                    <li>• Tiết kiệm 10% (900.000đ)</li>
-                    <li>• Tặng 02 buổi coaching 1:1 (45')</li>
-                </ul>
-            </div>
-
-            <div class="price-card featured">
-                <span class="badge-tag">Cân bằng</span>
-                <h3>Gói "Bạn tri kỉ"</h3>
-                <div class="price-num"><span class="price-strike">9.000.000đ</span> 8.550.000đ</div>
-                <p>Cam kết khóa học kèm chia 2 đợt đóng phí tiện lợi (4.275.000đ / đợt).</p>
-                <ul class="benefit-list">
-                    <li>• Tiết kiệm 5% (450.000đ)</li>
-                    <li>• Tặng 01 buổi coaching 1:1 (60')</li>
-                </ul>
-            </div>
-
-            <div class="price-card">
-                <h3>Gói "Bạn đồng hành"</h3>
-                <div class="price-num">1.500.000đ <span class="price-sub">/ tháng</span></div>
-                <p>Chia nhỏ chi phí theo từng tháng để bạn dễ cân đối tài chính trong suốt 6 tháng.</p>
-                <ul class="benefit-list">
-                    <li>• Đóng theo tháng linh hoạt (tổng 9.000.000đ)</li>
-                    <li>• Tặng 01 buổi coaching 1:1 (60')</li>
-                </ul>
-            </div>
-        </div>
-    </div>
-
-    <!-- VIEW 4: COACHING -->
-    <div id="view-coaching" class="view-section">
-        <button type="button" onclick="switchView('home')" class="btn-secondary-pink" style="margin-bottom: 20px;">← Quay lại trang chủ</button>
-        <div class="info-card" style="text-align: center; padding: 40px 24px;">
-            <h2>Chương trình Coaching</h2>
-            <p>Phù hợp cho người tự học muốn được định hướng lộ trình, chọn tài liệu đúng cấp độ và tháo gỡ điểm nghẽn phát âm - giao tiếp.</p>
-            <a href="#contact-section" onclick="switchView('home', 'contact-section')" class="btn-primary-pink">Nhắn Như để trao đổi nhu cầu coaching →</a>
-        </div>
-    </div>
-
-    <!-- VIEW 5: PORTFOLIO GIẢNG DẠY & ĐIỀU PHỐI -->
+    <!-- VIEW PHỤ: HỒ SƠ CHUYÊN MÔN -->
     <div id="view-portfolio" class="view-section">
         <button type="button" onclick="switchView('home')" class="btn-secondary-pink" style="margin-bottom: 20px;">← Quay lại trang chủ</button>
 
@@ -1241,32 +1550,6 @@
         </section>
     </div>
 
-    <!-- VIEW 6: FAQ -->
-    <div id="view-faq" class="view-section">
-        <button type="button" onclick="switchView('home')" class="btn-secondary-pink" style="margin-bottom: 20px;">← Quay lại trang chủ</button>
-        <h2 class="section-heading">Câu hỏi thường gặp</h2>
-
-        <div class="faq-item open" onclick="this.classList.toggle('open')">
-            <div class="faq-q"><span>1. Lộ trình học kéo dài bao lâu?</span><span>+</span></div>
-            <div class="faq-a">Lớp nhóm 1:4 kéo dài 6 tháng (48 buổi). Lớp 1:1 dao động 3–6 tháng+ tùy năng lực đầu vào và mục tiêu cá nhân của bạn.</div>
-        </div>
-
-        <div class="faq-item" onclick="this.classList.toggle('open')">
-            <div class="faq-q"><span>2. Có thể đóng học phí theo tháng không?</span><span>+</span></div>
-            <div class="faq-a">Có. Như luôn hỗ trợ đóng theo tháng hoặc chia đợt để bạn dễ xoay xở tài chính mà không bị áp lực.</div>
-        </div>
-
-        <div class="faq-item" onclick="this.classList.toggle('open')">
-            <div class="faq-q"><span>3. Nghỉ học thì được hỗ trợ thế nào?</span><span>+</span></div>
-            <div class="faq-a">Với lớp 1:1, mỗi tháng bạn có 2 buổi nghỉ không tính phí (trừ sang tháng sau hoặc học bù theo thỏa thuận). Với lớp 1:4, bạn có video ghi hình buổi học và hỗ trợ ôn bài vào đầu/cuối buổi kế tiếp.</div>
-        </div>
-
-        <div class="faq-item" onclick="this.classList.toggle('open')">
-            <div class="faq-q"><span>4. Mất gốc tiếng Anh có tham gia được không?</span><span>+</span></div>
-            <div class="faq-a">Được. Lộ trình bắt đầu từ nền tảng phát âm (IPA) và phản xạ cơ bản để bạn lấy lại sự tự tin từng bước.</div>
-        </div>
-    </div>
-
 </main>
 
 <footer>
@@ -1277,6 +1560,81 @@
 <button type="button" id="soundToggle" class="sound-toggle" aria-label="Bật/tắt âm thanh" title="Bật/tắt âm thanh">🔊</button>
 
 <script>
+    // Dữ liệu hiển thị trực tiếp ngay tại trang chủ khi bấm vào từng lớp (bạn có thể chỉnh sửa chi tiết sau)
+    const COURSE_DETAILS = {
+        class11: {
+            title: 'Lớp giao tiếp 1:1 (Cá nhân hoá)',
+            html: `
+                <p>Lộ trình 3–6 tháng+ thiết kế theo trình độ, mục tiêu và nhịp học của riêng bạn (nội dung chi tiết bạn có thể cập nhật thêm).</p>
+                <div class="timeline-list">
+                    <div class="step-card"><h4>1. Phát âm cơ bản</h4><p>Nắm vững bảng IPA, trọng âm, ngữ điệu và cách tự rèn phát âm chuẩn xác.</p></div>
+                    <div class="step-card"><h4>2. Phản xạ</h4><p>Luyện phản xạ nghe - nói qua từ khóa, collocations, idioms và cấu trúc câu thông dụng.</p></div>
+                    <div class="step-card"><h4>3. Giao tiếp</h4><p>Thực hành nói theo chủ đề đời sống - công việc, tăng sự tự tin và freetalk thực tế.</p></div>
+                </div>
+                <div class="pricing-grid">
+                    <div class="price-card"><h4>Gói "Bạn mới"</h4><div class="price-num">3.000.000đ <span class="price-sub">/ tháng</span></div><p>Linh hoạt từng tháng, kèm buổi coaching 1:1.</p></div>
+                    <div class="price-card featured"><span class="badge-tag">Đề xuất</span><h4>Gói "Bạn thân"</h4><div class="price-num">8.400.000đ <span class="price-sub">/ 3 tháng</span></div><p>Duy trì đều đặn, chia 2 đợt thanh toán linh hoạt.</p></div>
+                    <div class="price-card"><h4>Gói "Bạn tâm giao"</h4><div class="price-num">13.000.000đ <span class="price-sub">/ 5 tháng+</span></div><p>Lộ trình dài hơi xây nền vững vàng, chia 3 đợt thanh toán.</p></div>
+                </div>
+            `
+        },
+        'class16-comm': {
+            title: 'Lớp giao tiếp nhóm 1:6',
+            html: `
+                <p>Học cùng nhóm nhỏ 6 người, có đồng đội luyện nói đều đặn, nhiều tương tác và chi phí tối ưu (bạn có thể cập nhật chi tiết lộ trình &amp; học phí sau).</p>
+                <div class="timeline-list">
+                    <div class="step-card"><h4>1. Nền tảng âm &amp; ngữ điệu</h4><p>Làm quen âm chuẩn, nhấn trọng âm để nói rõ ràng và dễ nghe.</p></div>
+                    <div class="step-card"><h4>2. Phản xạ nhóm</h4><p>Luyện phản xạ nhanh theo cặp/nhóm nhỏ qua tình huống đời sống &amp; công sở.</p></div>
+                    <div class="step-card"><h4>3. Thảo luận &amp; giao tiếp thực tế</h4><p>Tăng sự tự tin diễn đạt ý kiến cá nhân và xử lý tình huống giao tiếp.</p></div>
+                </div>
+                <div class="pricing-grid">
+                    <div class="price-card"><h4>Thông tin học phí</h4><div class="price-num">Đang cập nhật</div><p>Nhắn Như để nhận lịch khai giảng và mức học phí chi tiết cho nhóm 1:6.</p></div>
+                </div>
+            `
+        },
+        ipa16: {
+            title: 'Lớp IPA 1:6 (8 buổi)',
+            html: `
+                <p>Lớp nhóm nhỏ 6 người kéo dài 8 buổi, tập trung làm chủ bảng phiên âm quốc tế (IPA) và khẩu hình phát âm chuẩn (bạn có thể chỉnh sửa chi tiết sau).</p>
+                <div class="timeline-list">
+                    <div class="step-card"><h4>Nội dung trọng tâm (8 buổi)</h4><p>Nguyên âm đơn, nguyên âm đôi, phụ âm, trọng âm từ, nối âm và thói quen tra từ điển IPA tự học.</p></div>
+                </div>
+                <div class="pricing-grid">
+                    <div class="price-card featured"><span class="badge-tag">8 buổi</span><h4>Học phí lớp IPA 1:6</h4><div class="price-num">Đang cập nhật</div><p>Liên hệ Như để đăng ký giữ chỗ sớm và nhận thông tin khóa mới nhất.</p></div>
+                </div>
+            `
+        },
+        'self-study': {
+            title: 'Lớp tự học (Coming soon)',
+            html: `
+                <p>Chương trình tự học thiết kế sẵn bài giảng, tài liệu và bài luyện tập để bạn chủ động học mọi lúc (bạn có thể bổ sung chi tiết sau).</p>
+                <div class="pricing-grid">
+                    <div class="price-card"><span class="badge-tag">Coming soon</span><h4>Trạng thái ra mắt</h4><div class="price-num">Sắp ra mắt</div><p>Nếu bạn quan tâm khóa tự học, hãy để lại lời nhắn để Như thông báo sớm nhất.</p></div>
+                </div>
+            `
+        }
+    };
+
+    function openCourseInline(key) {
+        const data = COURSE_DETAILS[key];
+        if (!data) return;
+        switchView('home');
+        const panel = document.getElementById('course-detail-panel');
+        const titleEl = document.getElementById('panel-title');
+        const bodyEl = document.getElementById('panel-body');
+        titleEl.textContent = data.title;
+        bodyEl.innerHTML = data.html;
+        panel.classList.add('active');
+        setTimeout(() => {
+            panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 60);
+    }
+
+    function closeCourseInline() {
+        const panel = document.getElementById('course-detail-panel');
+        if (panel) panel.classList.remove('active');
+    }
+
     // Hiệu ứng hoa rơi trên nền hồng phấn kem sữa
     function startFlowerFall() {
         const container = document.getElementById('petal-container');
@@ -1296,15 +1654,11 @@
         }, 550);
     }
 
-    // Chuyển đổi nội dung trong cùng 1 file gộp
+    // Chuyển đổi view hoặc cuộn tới section ngay trên trang chủ
     function switchView(viewName, scrollToId) {
         const targetMap = {
             home: 'view-home',
-            class11: 'view-class11',
-            class14: 'view-class14',
-            coaching: 'view-coaching',
-            portfolio: 'view-portfolio',
-            faq: 'view-faq'
+            portfolio: 'view-portfolio'
         };
 
         document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
@@ -1323,8 +1677,8 @@
         }
     }
 
-    // Zalo: dán số Zalo của bạn vào link dưới đây (vd: https://zalo.me/0703831108). Chưa thay thì nút sẽ cuộn tới mã QR.
-    const ZALO_LINK = 'https://0703831108';
+    // Zalo: dán số Zalo của bạn vào link dưới đây (vd: https://zalo.me/0901234567). Chưa thay thì nút sẽ cuộn tới mã QR.
+    const ZALO_LINK = 'https://zalo.me/SỐ_ĐIỆN_THOẠI';
     window.addEventListener('DOMContentLoaded', () => {
         const z = document.getElementById('zaloBtn');
         if (z && !/SỐ_ĐIỆN_THOẠI/.test(ZALO_LINK)) { z.href = ZALO_LINK; z.target = '_blank'; z.rel = 'noopener'; }
@@ -1351,14 +1705,13 @@
     }
     const sfx = {
         hover: () => tone(720, 0.08, 0.04, 'sine', 0, 960),
-        click: () => { tone(523, 0.12, 0.08, 'triangle', 0); tone(784, 0.18, 0.08, 'triangle', 0.08); },
-        locked: () => tone(220, 0.18, 0.06, 'sine', 0, 170)
+        click: () => { tone(523, 0.12, 0.08, 'triangle', 0); tone(784, 0.18, 0.08, 'triangle', 0.08); }
     };
     document.addEventListener('pointerdown', ensureAudio);
     document.addEventListener('keydown', ensureAudio);
     document.querySelectorAll('.sound-card').forEach(card => {
         card.addEventListener('mouseenter', sfx.hover);
-        card.addEventListener('click', () => card.classList.contains('is-soon') ? sfx.locked() : sfx.click());
+        card.addEventListener('click', sfx.click);
         card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); } });
     });
     document.getElementById('soundToggle').addEventListener('click', e => {

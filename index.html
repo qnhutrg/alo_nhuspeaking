@@ -7,7 +7,7 @@
     <!-- Favicon Bubble Chat -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B84A6F' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='2' width='20' height='20' rx='10' fill='%23FCE7EE' stroke='none'/%3E%3Cpath d='M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-4 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z'/%3E%3Ccircle cx='8.5' cy='11' r='1' fill='%23B84A6F'/%3E%3Ccircle cx='12' cy='11' r='1' fill='%23B84A6F'/%3E%3Ccircle cx='15.5' cy='11' r='1' fill='%23B84A6F'/%3E%3C/svg%3E">
     <!-- Font hỗ trợ tiếng Việt đầy đủ, tươi sáng -->
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Montserrat:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Vollkorn:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Montserrat:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Vollkorn:wght@600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --pink-lightest: #FFF7F9;
@@ -26,12 +26,10 @@
             --font-body: 'Be Vietnam Pro', 'Plus Jakarta Sans', sans-serif;
             --font-logo: 'Montserrat', 'Be Vietnam Pro', sans-serif;
         }
-
         * {
             box-sizing: border-box;
             scroll-behavior: smooth;
         }
-
         body {
             font-family: var(--font-body);
             margin: 0;
@@ -40,7 +38,6 @@
             background-color: var(--pink-lightest);
             overflow-x: hidden;
         }
-
         h1, h2, h3, h4 {
             font-family: var(--font-head);
             font-weight: 600;
@@ -48,16 +45,17 @@
             line-height: 1.25;
             margin-top: 0;
         }
-
         h2 {
             font-size: 2.15rem;
             margin-bottom: 1.5rem;
         }
-
         a {
             color: inherit;
         }
-
+        .justify-text {
+            text-align: justify;
+            text-justify: inter-word;
+        }
         /* === THANH ĐIỀU HƯỚNG === */
         nav {
             background: rgba(255, 247, 249, 0.94);
@@ -74,7 +72,6 @@
             border-bottom: 1px solid var(--border-pink);
             box-shadow: 0 6px 24px rgba(184, 74, 111, 0.06);
         }
-
         .brand-logo {
             display: inline-flex;
             align-items: center;
@@ -91,19 +88,16 @@
             box-shadow: 0 4px 14px rgba(184, 74, 111, 0.16);
             transition: transform 0.25s ease, background 0.25s ease;
         }
-
         .brand-logo:hover {
             transform: translateY(-2px);
             background: var(--pink-soft);
         }
-
         .brand-icon {
             width: 24px;
             height: 24px;
             flex: none;
             color: var(--pink-deep);
         }
-
         .nav-links {
             display: flex;
             list-style: none;
@@ -113,11 +107,9 @@
             flex-wrap: wrap;
             gap: 20px;
         }
-
         .nav-links li {
             position: relative;
         }
-
         .nav-links a {
             text-decoration: none;
             color: var(--text-main);
@@ -126,11 +118,9 @@
             cursor: pointer;
             transition: color 0.25s ease;
         }
-
         .nav-links a:hover {
             color: var(--pink-punch);
         }
-
         .dropdown-content {
             display: none;
             position: absolute;
@@ -145,12 +135,10 @@
             padding: 10px 0;
             z-index: 2100;
         }
-
         .dropdown:hover .dropdown-content,
         .dropdown:focus-within .dropdown-content {
             display: block;
         }
-
         .dropdown-group-label {
             padding: 6px 18px 2px;
             font-size: 0.78rem;
@@ -159,23 +147,19 @@
             letter-spacing: 0.05em;
             color: var(--text-muted);
         }
-
         .dropdown-content a {
             padding: 8px 18px;
             display: block;
             font-size: 0.92rem;
         }
-
         .dropdown-content a:hover {
             background: var(--pink-lightest);
         }
-
         .dropdown-divider {
             height: 1px;
             background: var(--border-pink);
             margin: 6px 14px;
         }
-
         /* === HERO & HOA RƠI === */
         .hero {
             position: relative;
@@ -184,7 +168,6 @@
             overflow: hidden;
             border-bottom: 1px solid var(--border-pink);
         }
-
         #petal-container {
             position: absolute;
             inset: 0;
@@ -193,14 +176,12 @@
             pointer-events: none;
             z-index: 1;
         }
-
         .petal {
             position: absolute;
             top: -40px;
             user-select: none;
             animation: petalFall linear infinite;
         }
-
         @keyframes petalFall {
             0% {
                 transform: translateY(-40px) translateX(0) rotate(0deg);
@@ -217,27 +198,23 @@
                 opacity: 0;
             }
         }
-
         .hero-inner {
             position: relative;
             z-index: 5;
             max-width: 1120px;
             margin: 0 auto;
         }
-
         .hero-top-grid {
             display: grid;
             grid-template-columns: 0.85fr 1.25fr;
             gap: 40px;
             align-items: center;
         }
-
         .hero-display-title {
             margin: 0 0 22px 0;
             line-height: 1.15;
             font-family: var(--font-body);
         }
-
         .lively-top-line {
             display: block;
             font-weight: 700;
@@ -245,7 +222,6 @@
             color: var(--pink-punch);
             margin-bottom: 6px;
         }
-
         .lively-main-line {
             display: block;
             font-weight: 800;
@@ -253,7 +229,6 @@
             color: var(--text-main);
             letter-spacing: -0.02em;
         }
-
         .highlight-pill {
             position: relative;
             display: inline-block;
@@ -261,7 +236,6 @@
             padding: 2px 14px 4px;
             color: var(--pink-punch);
         }
-
         .highlight-pill::before {
             content: "";
             position: absolute;
@@ -275,7 +249,6 @@
             z-index: -1;
             transform: rotate(-1deg);
         }
-
         .pop-exclamation {
             display: inline-block;
             color: var(--pink-punch);
@@ -283,7 +256,6 @@
             transform-origin: bottom center;
             animation: exclaimPop 1.6s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
         }
-
         @keyframes exclaimPop {
             0%, 100% {
                 transform: translateY(0) scale(1) rotate(0deg);
@@ -298,7 +270,6 @@
                 transform: translateY(-5px) scale(1.1) rotate(4deg);
             }
         }
-
         .hero-credentials {
             font-size: 1.08rem;
             font-weight: 600;
@@ -311,7 +282,6 @@
             box-shadow: 0 8px 22px rgba(184, 74, 111, 0.08);
             margin-bottom: 24px;
         }
-
         .hero-cta-group {
             display: flex;
             flex-direction: column;
@@ -319,7 +289,6 @@
             gap: 14px;
             max-width: 540px;
         }
-
         .hero-cta-row-bottom {
             width: 100%;
             display: flex;
@@ -328,7 +297,6 @@
             gap: 14px;
             flex-wrap: wrap;
         }
-
         .btn-primary-pink {
             background: var(--pink-punch);
             color: var(--white);
@@ -343,13 +311,11 @@
             box-shadow: 0 8px 20px rgba(184, 74, 111, 0.2);
             transition: transform 0.2s ease, background 0.2s ease;
         }
-
         .btn-primary-pink:hover {
             background: var(--pink-punch-mid);
             border-color: var(--pink-punch-mid);
             transform: translateY(-2px);
         }
-
         .btn-secondary-pink {
             background: var(--white);
             color: var(--pink-punch);
@@ -363,17 +329,14 @@
             cursor: pointer;
             transition: transform 0.2s ease, background 0.2s ease;
         }
-
         .btn-secondary-pink:hover {
             background: var(--pink-soft);
             transform: translateY(-2px);
         }
-
         .hero-portrait-box {
             display: flex;
             justify-content: center;
         }
-
         .hero-portrait-frame {
             width: 100%;
             max-width: 340px;
@@ -384,7 +347,6 @@
             border: 4px solid var(--white);
             box-shadow: 10px 10px 0 var(--pink-medium), 20px 20px 0 var(--pink-soft);
         }
-
         .hero-portrait-frame img {
             width: 100%;
             height: 100%;
@@ -392,7 +354,6 @@
             object-position: 50% 25%;
             display: block;
         }
-
         .pillars-strip {
             margin-top: 38px;
             display: grid;
@@ -404,41 +365,39 @@
             border: 1.5px solid var(--border-pink);
             box-shadow: 0 10px 28px rgba(184, 74, 111, 0.06);
         }
-
         .pillar-item {
             background: var(--pink-soft);
             border: 1px solid var(--pink-medium);
             border-radius: 16px;
-            padding: 14px 16px;
+            padding: 14px 12px;
             text-align: center;
             font-weight: 700;
-            font-size: 0.96rem;
+            font-size: 0.94rem;
             color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            white-space: nowrap;
         }
-
         .pillar-item:nth-child(even) {
             background: var(--pink-lightest);
             border-color: var(--pink-vibrant);
         }
-
         /* === NỘI DUNG CHÍNH === */
         .container {
             max-width: 1120px;
             margin: 0 auto;
             padding: 48px 5%;
         }
-
         .section-block {
             margin-bottom: 64px;
             scroll-margin-top: 86px;
         }
-
         .section-heading {
             border-left: 6px solid var(--pink-deep);
             padding-left: 16px;
             color: var(--pink-punch);
         }
-
         /* === 1. VỀ GIÁO VIÊN === */
         .about-box {
             background: var(--white);
@@ -447,7 +406,6 @@
             padding: 40px 28px;
             box-shadow: 0 12px 30px rgba(184, 74, 111, 0.06);
         }
-
         .eyebrow {
             display: inline-block;
             font-family: var(--font-logo);
@@ -461,7 +419,6 @@
             border-radius: 999px;
             margin-bottom: 12px;
         }
-
         .about-list {
             list-style: none;
             padding: 0;
@@ -469,7 +426,6 @@
             display: grid;
             gap: 10px;
         }
-
         .about-list li {
             position: relative;
             padding: 10px 14px 10px 44px;
@@ -477,7 +433,6 @@
             border: 1px solid var(--border-pink);
             border-radius: 14px;
         }
-
         .about-list li::before {
             content: "✓";
             position: absolute;
@@ -495,12 +450,10 @@
             align-items: center;
             justify-content: center;
         }
-
         .about-list li:nth-child(even)::before {
             background: var(--pink-vibrant);
             color: var(--text-main);
         }
-
         .about-statement {
             background: var(--pink-lightest);
             border-left: 5px solid var(--pink-vibrant);
@@ -508,22 +461,18 @@
             padding: 16px 20px;
             margin: 0 0 24px;
         }
-
         .about-statement .emph {
             color: var(--pink-punch);
             font-weight: 700;
         }
-
         .photo-row {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 16px;
         }
-
         .photo-item {
             margin: 0;
         }
-
         .photo-slot {
             position: relative;
             aspect-ratio: 4 / 3;
@@ -539,11 +488,9 @@
             font-size: 0.85rem;
             overflow: hidden;
         }
-
         .photo-item:nth-child(even) .photo-slot {
             border-color: var(--pink-vibrant);
         }
-
         .photo-slot img {
             position: absolute;
             inset: 0;
@@ -551,14 +498,12 @@
             height: 100%;
             object-fit: cover;
         }
-
         .photo-item figcaption {
             text-align: center;
-            font-size: 0.85rem;
+            font-size: 0.88rem;
             font-weight: 600;
             margin-top: 8px;
         }
-
         /* === 2. CÁC KHOÁ CỦA NHƯ (TRANG CHỦ) === */
         .courses-box {
             background: var(--white);
@@ -567,7 +512,6 @@
             padding: 40px 28px;
             box-shadow: 0 12px 30px rgba(184, 74, 111, 0.06);
         }
-
         .course-group-link {
             display: inline-flex;
             align-items: center;
@@ -584,12 +528,10 @@
             cursor: pointer;
             transition: background 0.2s ease, transform 0.2s ease;
         }
-
         .course-group-link:hover {
             background: var(--pink-soft);
             transform: translateX(4px);
         }
-
         .course-group-badge {
             font-family: var(--font-body);
             font-size: 0.78rem;
@@ -600,13 +542,11 @@
             padding: 2px 10px;
             border-radius: 999px;
         }
-
         .cards-row {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 24px;
         }
-
         .course-card {
             background: var(--pink-lightest);
             border: 2px solid var(--border-pink);
@@ -617,29 +557,24 @@
             justify-content: space-between;
             transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
         }
-
         .course-card:hover {
             border-color: var(--pink-deep);
             background: var(--white);
         }
-
         .sound-card {
             box-shadow: 0 10px 24px rgba(184, 74, 111, 0.14), 0 5px 0 var(--pink-medium);
             position: relative;
         }
-
         .sound-card:hover {
             transform: translateY(-4px);
             box-shadow: 0 14px 28px rgba(184, 74, 111, 0.18), 0 5px 0 var(--pink-vibrant);
         }
-
-        /* Dropdown xem trước nội dung cơ bản ngay trên thẻ ở trang chủ */
+        /* Dropdown xem trước nội dung cơ bản ngay trên thẻ ở trang chủ & trang khoá học */
         .preview-accordion {
             margin-top: 14px;
             border-top: 1.5px dashed var(--pink-medium);
             padding-top: 10px;
         }
-
         .preview-toggle-btn {
             width: 100%;
             background: var(--white);
@@ -655,12 +590,11 @@
             color: var(--pink-punch);
             cursor: pointer;
             transition: background 0.2s ease;
+            text-align: left;
         }
-
         .preview-toggle-btn:hover {
             background: var(--pink-soft);
         }
-
         .preview-content {
             display: none;
             margin-top: 10px;
@@ -671,20 +605,16 @@
             font-size: 0.88rem;
             color: var(--text-main);
         }
-
         .preview-content.open {
             display: block;
         }
-
         .preview-content ul {
-            margin: 6px 0 10px;
+            margin: 6px 0 4px;
             padding-left: 18px;
         }
-
         .preview-content li {
-            margin-bottom: 4px;
+            margin-bottom: 6px;
         }
-
         .soon-badge {
             display: inline-block;
             background: var(--pink-soft);
@@ -695,12 +625,6 @@
             border-radius: 999px;
             margin-bottom: 8px;
         }
-
-        .soon-badge.chip {
-            background: var(--pink-medium);
-            color: var(--text-main);
-        }
-
         /* === TRANG KHOÁ HỌC RIÊNG (SWITCH GIAO TIẾP / PHÁT ÂM IPA) === */
         .course-switch-bar {
             display: inline-flex;
@@ -712,7 +636,6 @@
             margin-bottom: 24px;
             flex-wrap: wrap;
         }
-
         .course-switch-btn {
             border: 0;
             background: transparent;
@@ -725,13 +648,11 @@
             cursor: pointer;
             transition: all 0.2s ease;
         }
-
         .course-switch-btn.active {
             background: var(--pink-punch);
             color: var(--white);
             box-shadow: 0 6px 16px rgba(184, 74, 111, 0.22);
         }
-
         .course-tab-card {
             background: var(--white);
             border: 2px solid var(--border-pink);
@@ -739,12 +660,43 @@
             padding: 26px 24px;
             box-shadow: 0 8px 24px rgba(184, 74, 111, 0.06);
         }
-
         .course-tab-card h3 {
             color: var(--pink-punch);
             margin-bottom: 8px;
         }
-
+        .course-tab-card .preview-toggle-btn {
+            background: var(--pink-lightest);
+        }
+        .course-tab-card .preview-toggle-btn:hover {
+            background: var(--pink-soft);
+        }
+        .course-tab-card .preview-content {
+            background: var(--pink-lightest);
+        }
+        .muted-note {
+            font-style: italic;
+            color: var(--text-muted);
+            font-size: 0.86rem;
+            margin: 4px 0 10px;
+        }
+        .tuition-box {
+            margin-top: 16px;
+            padding-top: 12px;
+            border-top: 1.5px dashed var(--pink-medium);
+            font-size: 0.93rem;
+        }
+        .zalo-highlight-link {
+            background: linear-gradient(180deg, transparent 45%, #FCE7EE 45%);
+            color: var(--pink-punch);
+            font-weight: 700;
+            padding: 0 4px;
+            border-radius: 4px;
+            text-decoration: underline;
+            text-decoration-color: var(--pink-deep);
+        }
+        .zalo-highlight-link:hover {
+            background: var(--pink-medium);
+        }
         /* === 3. QUY TRÌNH 3 BƯỚC === */
         .process-row {
             display: grid;
@@ -752,7 +704,6 @@
             gap: 40px;
             align-items: start;
         }
-
         .process-step {
             position: relative;
             background: var(--white);
@@ -760,11 +711,9 @@
             border-radius: 20px;
             box-shadow: 0 8px 20px rgba(184, 74, 111, 0.08);
         }
-
         .process-step:nth-child(2) {
             border-color: var(--pink-vibrant);
         }
-
         .process-step:not(:last-child)::after {
             content: "➜";
             position: absolute;
@@ -773,7 +722,6 @@
             color: var(--pink-deep);
             font-size: 1.4rem;
         }
-
         .process-step summary {
             list-style: none;
             cursor: pointer;
@@ -786,11 +734,9 @@
             font-size: 1.12rem;
             color: var(--pink-punch);
         }
-
         .process-step summary::-webkit-details-marker {
             display: none;
         }
-
         .step-num {
             width: 34px;
             height: 34px;
@@ -804,37 +750,30 @@
             font-size: 0.95rem;
             flex: none;
         }
-
         .process-step:nth-child(2) .step-num {
             background: var(--pink-vibrant);
             color: var(--text-main);
         }
-
         .step-chevron {
             margin-left: auto;
             transition: transform 0.2s ease;
         }
-
         .process-step[open] .step-chevron {
             transform: rotate(180deg);
         }
-
         .step-body {
             padding: 0 18px 18px;
             font-size: 0.95rem;
         }
-
         .step-body ul {
             margin: 0 0 14px;
             padding-left: 20px;
         }
-
         .mini-photos {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 8px;
         }
-
         .mini-slot,
         .video-slot,
         .feedback-photo-slot {
@@ -849,12 +788,10 @@
             font-size: 0.85rem;
             overflow: hidden;
         }
-
         .mini-slot {
             aspect-ratio: 16 / 9;
             border-radius: 12px;
         }
-
         .mini-slot img,
         .video-slot video,
         .video-slot iframe,
@@ -866,14 +803,12 @@
             object-fit: cover;
             border: 0;
         }
-
         /* === 4. HỌC VIÊN TIẾN BỘ RA SAO? (BEFORE - AFTER - STORY CARD) === */
         .student-progress-list {
             display: flex;
             flex-direction: column;
             gap: 24px;
         }
-
         .student-showcase-row {
             display: grid;
             grid-template-columns: 1fr 1fr 1.15fr;
@@ -885,13 +820,11 @@
             padding: 18px;
             box-shadow: 0 8px 24px rgba(184, 74, 111, 0.06);
         }
-
         .video-card-wrap {
             display: flex;
             flex-direction: column;
             gap: 8px;
         }
-
         .video-stage-label {
             display: inline-block;
             align-self: flex-start;
@@ -903,18 +836,15 @@
             color: var(--pink-punch);
             border: 1px solid var(--pink-medium);
         }
-
         .video-stage-label.after {
             background: #FFF0F5;
             border-color: var(--pink-vibrant);
         }
-
         .video-slot {
             aspect-ratio: 16 / 10;
             border-radius: 16px;
             flex: 1;
         }
-
         .student-story-card {
             background: linear-gradient(160deg, var(--pink-lightest) 0%, var(--pink-soft) 100%);
             border: 2px solid var(--pink-medium);
@@ -924,7 +854,6 @@
             flex-direction: column;
             justify-content: space-between;
         }
-
         .honor-icons {
             display: flex;
             align-items: center;
@@ -932,19 +861,16 @@
             font-size: 1.35rem;
             margin-bottom: 8px;
         }
-
         .student-story-card h4 {
             margin: 0 0 8px;
             font-size: 1.12rem;
             color: var(--pink-punch);
         }
-
         .student-story-card p {
             margin: 0 0 10px;
             font-size: 0.92rem;
             color: var(--text-main);
         }
-
         .student-highlight-tag {
             display: inline-block;
             background: var(--white);
@@ -955,14 +881,12 @@
             font-size: 0.8rem;
             font-weight: 700;
         }
-
         /* === 5. HỌC VIÊN NÓI GÌ VỀ LỚP? (6 HÌNH ẢNH) === */
         .grid-3 {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 22px;
         }
-
         .feedback-photo-card {
             background: var(--white);
             border: 1.5px solid var(--border-pink);
@@ -970,16 +894,13 @@
             padding: 12px;
             box-shadow: 0 6px 20px rgba(184, 74, 111, 0.05);
         }
-
         .feedback-photo-slot {
             aspect-ratio: 4 / 3;
             border-radius: 14px;
         }
-
         .feedback-photo-card:nth-child(even) .feedback-photo-slot {
             border-color: var(--pink-vibrant);
         }
-
         /* === HỒ SƠ CHUYÊN MÔN === */
         .info-card {
             background: var(--white);
@@ -989,30 +910,25 @@
             margin-bottom: 18px;
             box-shadow: 0 6px 20px rgba(184, 74, 111, 0.05);
         }
-
         .grid-2 {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 22px;
         }
-
         .benefit-list {
             list-style: none;
             padding: 0;
             margin: 12px 0 0;
             font-size: 0.92rem;
         }
-
         .benefit-list li {
             margin-bottom: 6px;
         }
-
         .gallery-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 16px;
         }
-
         .gallery-box {
             aspect-ratio: 16 / 10;
             background: var(--white);
@@ -1020,14 +936,12 @@
             border-radius: 16px;
             overflow: hidden;
         }
-
         .gallery-box img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             display: block;
         }
-
         /* === 6. KẾT NỐI VỚI NHƯ QUA === */
         .contact-box {
             background: var(--white);
@@ -1036,7 +950,6 @@
             padding: 36px 24px;
             text-align: center;
         }
-
         .contact-table {
             width: 100%;
             max-width: 760px;
@@ -1045,7 +958,6 @@
             border-spacing: 0 10px;
             text-align: left;
         }
-
         .contact-table th,
         .contact-table td {
             background: var(--card-bg);
@@ -1054,24 +966,20 @@
             border-bottom: 1px solid var(--border-pink);
             vertical-align: middle;
         }
-
         .contact-table th {
             border-left: 1px solid var(--border-pink);
             border-radius: 14px 0 0 14px;
             white-space: nowrap;
         }
-
         .contact-table td:last-child {
             border-right: 1px solid var(--border-pink);
             border-radius: 0 14px 14px 0;
             text-align: right;
         }
-
         .contact-table tr.zalo-row th,
         .contact-table tr.zalo-row td {
             background: var(--pink-soft);
         }
-
         .contact-table .btn-primary-pink,
         .contact-table .btn-secondary-pink {
             display: inline-block;
@@ -1079,7 +987,6 @@
             font-size: 0.9rem;
             box-shadow: none;
         }
-
         /* === 7. CÁC CÂU HỎI THƯỜNG GẶP (FAQ PHÂN NHÓM) === */
         .faq-category {
             background: var(--white);
@@ -1089,7 +996,6 @@
             margin-bottom: 20px;
             box-shadow: 0 6px 20px rgba(184, 74, 111, 0.05);
         }
-
         .faq-category-title {
             margin: 0 0 14px;
             font-size: 1.2rem;
@@ -1097,7 +1003,6 @@
             padding-bottom: 8px;
             border-bottom: 1.5px dashed var(--pink-medium);
         }
-
         .faq-item {
             background: var(--pink-lightest);
             border: 1px solid var(--border-pink);
@@ -1105,11 +1010,9 @@
             margin-bottom: 10px;
             overflow: hidden;
         }
-
         .faq-item:last-child {
             margin-bottom: 0;
         }
-
         .faq-q {
             padding: 14px 18px;
             font-weight: 700;
@@ -1121,7 +1024,6 @@
             align-items: center;
             gap: 12px;
         }
-
         .faq-a {
             display: none;
             padding: 12px 18px 16px;
@@ -1130,19 +1032,34 @@
             border-top: 1px dashed var(--border-pink);
             font-size: 0.93rem;
         }
-
+        .faq-a p {
+            margin: 0 0 8px;
+        }
+        .faq-a p:last-child {
+            margin-bottom: 0;
+        }
         .faq-item.open .faq-a {
             display: block;
         }
-
+        /* Câu FAQ nổi bật đặc biệt */
+        .faq-item.faq-featured {
+            background: linear-gradient(135deg, #FCE7EE 0%, #FFF0F5 100%);
+            border: 2px solid var(--pink-deep);
+            box-shadow: 0 4px 14px rgba(184, 74, 111, 0.14);
+        }
+        .faq-item.faq-featured .faq-q {
+            color: var(--pink-punch-mid);
+        }
+        .faq-item.faq-featured .faq-a {
+            background: #FFF9FB;
+            border-top-color: var(--pink-vibrant);
+        }
         .view-section {
             display: none;
         }
-
         .view-section.active {
             display: block;
         }
-
         footer {
             text-align: center;
             padding: 32px 20px;
@@ -1151,14 +1068,12 @@
             border-top: 1px solid var(--border-pink);
             background: var(--pink-lightest);
         }
-
         .back-top {
             display: inline-block;
             margin-bottom: 14px;
             padding: 8px 20px;
             font-size: 0.9rem;
         }
-
         .sound-toggle {
             position: fixed;
             left: 16px;
@@ -1173,7 +1088,6 @@
             cursor: pointer;
             box-shadow: 0 6px 16px rgba(184, 74, 111, 0.2);
         }
-
         @media (max-width: 900px) {
             .hero-top-grid {
                 grid-template-columns: 1fr;
@@ -1213,13 +1127,15 @@
                 transform: translateX(-50%);
             }
         }
-
         @media (max-width: 560px) {
             .pillars-strip,
             .gallery-grid,
             .photo-row,
             .grid-3 {
                 grid-template-columns: 1fr;
+            }
+            .pillar-item {
+                white-space: normal;
             }
             .about-box,
             .courses-box {
@@ -1256,24 +1172,22 @@
     </style>
 </head>
 <body>
-
 <!-- THANH ĐIỀU HƯỚNG -->
 <nav>
     <a href="#home" onclick="switchView('home')" class="brand-logo">
         <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-4 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M8 9.5v1M12 7.5v5M16 9.5v1"/></svg>
         <span>Alo Nhu Speaking</span>
     </a>
-
     <ul class="nav-links">
         <li><a onclick="switchView('home')">Trang chủ</a></li>
         <li class="dropdown">
             <a href="#courses-page" onclick="event.preventDefault(); openCoursesPage('comm')">Khóa học ▾</a>
             <div class="dropdown-content">
-                <div class="dropdown-group-label">Khoá giao tiếp</div>
+                <div class="dropdown-group-label">Khoá giao tiếp online</div>
                 <a onclick="openCoursesPage('comm', 'class11')">Lớp 1:1</a>
                 <a onclick="openCoursesPage('comm', 'class16-comm')">Lớp nhóm 1:6</a>
                 <div class="dropdown-divider"></div>
-                <div class="dropdown-group-label">Khoá phát âm IPA</div>
+                <div class="dropdown-group-label">Khoá phát âm IPA online</div>
                 <a onclick="openCoursesPage('ipa', 'ipa16')">Lớp IPA 1:6</a>
                 <a onclick="openCoursesPage('ipa', 'self-study')">Lớp tự học</a>
             </div>
@@ -1283,11 +1197,9 @@
         <li><a onclick="switchView('home', 'contact-section')">Liên hệ</a></li>
     </ul>
 </nav>
-
 <!-- HERO -->
 <header class="hero" id="home">
     <div id="petal-container"></div>
-
     <div class="hero-inner">
         <div class="hero-top-grid">
             <div class="hero-portrait-box">
@@ -1295,7 +1207,6 @@
                     <img src="images/profile.jpg" alt="Trương Quỳnh Như - Alo Nhu Speaking" onerror="this.src='images/profile.png'; this.onerror=null;">
                 </div>
             </div>
-
             <div>
                 <h1 class="hero-display-title">
                     <span class="lively-top-line">Let’s speak <svg style="display:inline-block;width:1.05em;height:1.05em;vertical-align:-0.14em;color:var(--pink-punch);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></span>
@@ -1303,11 +1214,9 @@
                         <span class="highlight-pill">English with Như</span><span class="pop-exclamation">!</span>
                     </span>
                 </h1>
-
                 <div class="hero-credentials">
-                    Giáo viên phát âm - giao tiếp ứng dụng, IELTS 7.5 (7.5 speaking), cử nhân ngôn ngữ Anh
+                    Giáo viên phát âm IPA - giao tiếp ứng dụng, IELTS 7.5 (7.5 speaking), cử nhân ngôn ngữ Anh.
                 </div>
-
                 <div class="hero-cta-group">
                     <a href="#contact-section" onclick="switchView('home', 'contact-section')" class="btn-primary-pink">
                         Đăng ký tư vấn &amp; test đầu vào →
@@ -1323,18 +1232,15 @@
                 </div>
             </div>
         </div>
-
         <div class="pillars-strip">
-            <div class="pillar-item">Phát âm - IPA chuyên sâu</div>
+            <div class="pillar-item">Chuyên phát âm - IPA</div>
             <div class="pillar-item">Giao tiếp ứng dụng</div>
             <div class="pillar-item">Hỗ trợ đi từ mất gốc</div>
             <div class="pillar-item">Cá nhân hoá lộ trình</div>
         </div>
     </div>
 </header>
-
 <main class="container">
-
     <!-- VIEW 1: TRANG CHỦ -->
     <div id="view-home" class="view-section active">
         <!-- 1. VỀ GIÁO VIÊN -->
@@ -1342,33 +1248,31 @@
             <span class="eyebrow">1. Về giáo viên</span>
             <h2>Hi, mình là Như, và mình 👋</h2>
             <ul class="about-list">
-                <li>Là giáo viên chuyên mảng phát âm-giao tiếp cho người đi làm/mất gốc từ 2019 (7 năm)</li>
-                <li>Là chuyên viên của tổ chức giáo dục Đông Nam Á tại Việt Nam</li>
-                <li>Làm việc trong môi trường quốc tế trên 3 năm</li>
-                <li>Từng tham gia giảng dạy, thiết kế học liệu, tổ chức lớp demo tại các Trung tâm uy tín như Pasal và các startup giáo dục</li>
-                <li>Đạt IELTS 7.5 overall (7.5 speaking) vào tháng 5/2025</li>
+                <li>Là giáo viên chuyên mảng phát âm-giao tiếp cho người đi làm/mất gốc từ 2019 (7 năm).</li>
+                <li>Là chuyên viên của tổ chức giáo dục Đông Nam Á tại Việt Nam.</li>
+                <li>Làm việc trong môi trường quốc tế trên 3 năm.</li>
+                <li>Từng tham gia giảng dạy, thiết kế học liệu, tổ chức lớp demo tại các Trung tâm uy tín như Pasal và các startup giáo dục.</li>
+                <li>Đạt IELTS 7.5 overall (7.5 speaking) vào tháng 5/2025.</li>
             </ul>
-            <p class="about-statement">Lớp học được triển khai dưới sự kết hợp của kiến thức và kinh nghiệm học/dạy tiếng Anh, cùng với trải nghiệm làm việc tại môi trường quốc tế, giúp học viên tiến bộ <span class="emph">THẬT SỰ</span> về kỹ năng giao tiếp thông qua giáo trình cập nhật mới và tài liệu thực tế, quan trọng hơn hết là vượt qua <span class="emph">NỖI SỢ</span> nói tiếng Anh 🌱</p>
+            <p class="about-statement justify-text">Lớp học được triển khai dưới sự kết hợp của kiến thức và kinh nghiệm học/dạy tiếng Anh, cùng với trải nghiệm làm việc tại môi trường quốc tế, giúp học viên tiến bộ <span class="emph">THẬT SỰ</span> về kỹ năng giao tiếp thông qua giáo trình cập nhật mới và tài liệu thực tế, quan trọng hơn hết là vượt qua <span class="emph">NỖI SỢ</span> nói tiếng Anh 🌱.</p>
             <div class="photo-row">
-                <figure class="photo-item"><div class="photo-slot"><span>📷 Chèn hình bằng cấp</span><img src="images/about-certificates.jpg" alt="Bằng cấp và chứng chỉ của Như" loading="lazy" onerror="this.remove()"></div><figcaption>Bằng cấp &amp; chứng chỉ</figcaption></figure>
-                <figure class="photo-item"><div class="photo-slot"><span>📷 Chèn hình Như đang dạy</span><img src="images/about-teaching.jpg" alt="Như đang giảng dạy" loading="lazy" onerror="this.remove()"></div><figcaption>Như đang dạy</figcaption></figure>
-                <figure class="photo-item"><div class="photo-slot"><span>📷 Chèn hình hoạt động</span><img src="images/about-activities.jpg" alt="Các hoạt động của Như" loading="lazy" onerror="this.remove()"></div><figcaption>Như hoạt động</figcaption></figure>
+                <figure class="photo-item"><div class="photo-slot"><span>📷 Chèn hình bằng cấp</span><img src="images/about-certificates.jpg" alt="Bằng cử nhân NNA – IU, VNUHCMC" loading="lazy" onerror="this.remove()"></div><figcaption>Bằng cử nhân NNA – IU, VNUHCMC</figcaption></figure>
+                <figure class="photo-item"><div class="photo-slot"><span>📷 Chèn hình chứng nhận IELTS 7.5</span><img src="images/about-teaching.jpg" alt="Chứng nhận IELTS 7.5" loading="lazy" onerror="this.remove()"></div><figcaption>Chứng nhận IELTS 7.5</figcaption></figure>
+                <figure class="photo-item"><div class="photo-slot"><span>📷 Chèn hình lớp học</span><img src="images/about-activities.jpg" alt="Lớp học" loading="lazy" onerror="this.remove()"></div><figcaption>Lớp học</figcaption></figure>
             </div>
         </section>
-
         <!-- 2. CÁC KHOÁ CỦA NHƯ -->
         <section id="courses" class="section-block courses-box">
             <h2 style="text-align: center;">2. Các khoá của Như</h2>
-
-            <a class="course-group-link" onclick="openCoursesPage('comm')">
-                <span>🗣️ Khoá giao tiếp</span>
+            <a class="course-group-link" href="#view-courses-page" target="_blank" rel="noopener" onclick="openCourseInNewTab(event, 'comm')">
+                <span>🗣️ Khoá giao tiếp online</span>
                 <span class="course-group-badge">Xem thêm chi tiết →</span>
             </a>
             <div class="cards-row">
                 <div class="course-card sound-card">
                     <div>
                         <h3>Lớp 1:1</h3>
-                        <p>Lộ trình cá nhân hóa theo mục tiêu và nhịp học của riêng bạn, kèm theo dõi sát sao từng buổi.</p>
+                        <p class="justify-text">Lộ trình cá nhân hoá theo mục tiêu và thiết kế theo nhu cầu riêng của người học, hỗ trợ xây dựng thói quen tự học tiếng Anh bền vững.</p>
                         <div class="preview-accordion">
                             <button type="button" class="preview-toggle-btn" onclick="togglePreview(this)">
                                 <span>Xem chi tiết nội dung</span>
@@ -1377,19 +1281,18 @@
                             <div class="preview-content">
                                 <strong>Thông tin cơ bản:</strong>
                                 <ul>
-                                    <li><strong>Đối tượng:</strong> Người đi làm, sinh viên cần phản xạ &amp; giao tiếp cá nhân hoá.</li>
-                                    <li><strong>Trọng tâm:</strong> Chỉnh âm, tăng phản xạ từ vựng - mẫu câu, luyện nói theo tình huống.</li>
-                                    <li><strong>Hình thức:</strong> Kèm 1:1 linh hoạt lịch học &amp; phản hồi bài tập sát sao.</li>
+                                    <li class="justify-text"><strong>Phù hợp với:</strong> Người học mong muốn phát triển kỹ năng <strong>phản xạ &amp; giao tiếp</strong> tiếng Anh nhưng <strong>bận rộn</strong>, cần người hướng dẫn <strong>sát sao</strong> và một lộ trình <strong>rõ ràng &amp; có hiệu quả</strong>.</li>
+                                    <li><strong>Lộ trình:</strong> 2-6 tháng+ (tuỳ theo nhu cầu người học).</li>
+                                    <li><strong>Hình thức:</strong> Kèm 1:1 theo lịch trống của người học cùng hệ thống bài tập sát sao.</li>
                                 </ul>
                             </div>
                         </div>
                     </div>
                 </div>
-
                 <div class="course-card sound-card">
                     <div>
                         <h3>Lớp nhóm 1:6</h3>
-                        <p>Học cùng nhóm nhỏ 6 người, có đồng đội luyện nói đều đặn, chi phí linh hoạt và nhiều tương tác.</p>
+                        <p class="justify-text">Học cùng nhóm nhỏ 6 thành viên, có đồng đội cùng thực hành, giảm áp lực trong việc học.</p>
                         <div class="preview-accordion">
                             <button type="button" class="preview-toggle-btn" onclick="togglePreview(this)">
                                 <span>Xem chi tiết nội dung</span>
@@ -1398,26 +1301,24 @@
                             <div class="preview-content">
                                 <strong>Thông tin cơ bản:</strong>
                                 <ul>
-                                    <li><strong>Sĩ số:</strong> Nhóm nhỏ tối đa 6 học viên để ai cũng được nói nhiều.</li>
-                                    <li><strong>Trọng tâm:</strong> Phản xạ giao tiếp đời sống - công sở, sửa lỗi phát âm &amp; diễn đạt.</li>
-                                    <li><strong>Lợi thế:</strong> Có môi trường đồng hành, chi phí tiết kiệm hơn lớp 1:1.</li>
+                                    <li class="justify-text"><strong>Phù hợp với:</strong> Người học mong muốn có thành viên khác để <strong>thực hành</strong> và <strong>tăng động lực</strong>, có <strong>chi phí linh hoạt</strong> hơn.</li>
+                                    <li><strong>Lộ trình:</strong> 46 buổi (gần 6 tháng).</li>
+                                    <li class="justify-text"><strong>Hình thức:</strong> Nhóm nhỏ 1:6 để thực hành/tương tác nhiều, học theo khung giờ cố định và có hệ thống bài tập chặt chẽ.</li>
                                 </ul>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-
-            <a class="course-group-link" onclick="openCoursesPage('ipa')">
-                <span>🔤 Khoá phát âm IPA</span>
+            <a class="course-group-link" href="#view-courses-page" target="_blank" rel="noopener" onclick="openCourseInNewTab(event, 'ipa')">
+                <span>🔤 Khoá phát âm IPA online</span>
                 <span class="course-group-badge">Xem thêm chi tiết →</span>
             </a>
             <div class="cards-row">
                 <div class="course-card sound-card">
                     <div>
-                        <span class="soon-badge chip">8 buổi</span>
                         <h3>Lớp IPA 1:6</h3>
-                        <p>Lớp nhóm nhỏ 6 người, 8 buổi tập trung vào bảng phiên âm quốc tế (IPA) và phát âm.</p>
+                        <p class="justify-text">Học cùng nhóm nhỏ 6 người và lộ trình 8 buổi tinh gọn tập trung vào bảng phiên âm quốc tế IPA và kiến thức trọng yếu về phát âm tiếng Anh (accent Anh-Mỹ).</p>
                         <div class="preview-accordion">
                             <button type="button" class="preview-toggle-btn" onclick="togglePreview(this)">
                                 <span>Xem chi tiết nội dung</span>
@@ -1426,54 +1327,47 @@
                             <div class="preview-content">
                                 <strong>Thông tin cơ bản:</strong>
                                 <ul>
-                                    <li><strong>Thời lượng:</strong> 8 buổi học chuyên sâu về phát âm chuẩn.</li>
-                                    <li><strong>Trọng tâm:</strong> Nguyên âm, phụ âm, trọng âm, nối âm &amp; tự tra từ điển IPA.</li>
-                                    <li><strong>Phù hợp:</strong> Người mất gốc hoặc phát âm chưa rõ, muốn xây nền chuẩn.</li>
+                                    <li class="justify-text"><strong>Phù hợp với:</strong> Người học đã <strong>có nền</strong> nhưng cần <strong>chỉnh sửa phát âm</strong> để tự tin giao tiếp hơn • muốn đi <strong>từ căn bản</strong> của luyện nói tiếng Anh • <strong>chuẩn bị thi</strong> các <strong>chứng nhận</strong> tiếng Anh và muốn <strong>cải thiện điểm phát âm</strong>.</li>
+                                    <li><strong>Lộ trình:</strong> 8 buổi tinh gọn về các âm IPA &amp; kiến thức phát âm.</li>
+                                    <li class="justify-text"><strong>Hình thức:</strong> Nhóm nhỏ 6 thành viên và hệ thống bài tập được thiết kế giúp người học luyện tập liên tục, dù là trên lớp hay ở nhà.</li>
                                 </ul>
                             </div>
                         </div>
                     </div>
                 </div>
-
                 <div class="course-card sound-card">
                     <div>
                         <span class="soon-badge">Coming soon</span>
                         <h3>Lớp tự học</h3>
-                        <p>Chương trình tự học nền tảng phát âm &amp; giao tiếp — bấm để xem thông tin cơ bản.</p>
+                        <p class="justify-text">Chương trình được thiết kế phù hợp cho người học sắp xếp <strong>thời gian tự học</strong>, có thể <strong>học bất kì lúc nào - ở bất kì đâu</strong>.</p>
                         <div class="preview-accordion">
                             <button type="button" class="preview-toggle-btn" onclick="togglePreview(this)">
                                 <span>Xem chi tiết nội dung</span>
                                 <span class="toggle-sign">+</span>
                             </button>
                             <div class="preview-content">
-                                <strong>Thông tin cơ bản:</strong>
-                                <ul>
-                                    <li><strong>Trạng thái:</strong> Đang hoàn thiện &amp; sắp ra mắt (Coming soon).</li>
-                                    <li><strong>Định hướng:</strong> Học liệu có cấu trúc giúp tự rèn phát âm &amp; phản xạ chủ động.</li>
-                                    <li><strong>Cập nhật:</strong> Có thể đăng ký nhận thông báo sớm khi mở khoá.</li>
-                                </ul>
+                                <strong>Thông tin cơ bản:</strong> Sẽ được cập nhật sớm!
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
-
         <!-- 3. QUÁ TRÌNH HỌC TẬP DIỄN RA THẾ NÀO? -->
         <section id="how-it-works" class="section-block">
             <h2 class="section-heading">3. Quá trình học tập diễn ra thế nào?</h2>
             <div class="process-row">
                 <details class="process-step">
-                    <summary><span class="step-num">1</span><span>Trước khi lớp bắt đầu</span><span class="step-chevron">▾</span></summary>
+                    <summary><span class="step-num">1</span><span>Trước lớp học</span><span class="step-chevron">▾</span></summary>
                     <div class="step-body">
                         <ul>
-                            <li>Học demo 30’ và nhận tư vấn lịch trình/định hướng</li>
-                            <li>Kèm chép chính tả để luyện kỹ năng nghe</li>
-                            <li>Nhận các gợi ý về nguồn học liệu miễn phí để trau dồi trước</li>
+                            <li>Học demo 30’ và nhận tư vấn lịch trình/định hướng.</li>
+                            <li>Kèm chép chính tả để luyện kỹ năng nghe.</li>
+                            <li>Nhận các gợi ý về nguồn học liệu miễn phí để trau dồi trước.</li>
                         </ul>
                         <div class="mini-photos">
-                            <div class="mini-slot"><span>📷</span><img src="images/process-before-1.jpg" alt="Trước khi lớp bắt đầu 1" loading="lazy" onerror="this.remove()"></div>
-                            <div class="mini-slot"><span>📷</span><img src="images/process-before-2.jpg" alt="Trước khi lớp bắt đầu 2" loading="lazy" onerror="this.remove()"></div>
+                            <div class="mini-slot"><span>📷</span><img src="images/process-before-1.jpg" alt="Trước lớp học 1" loading="lazy" onerror="this.remove()"></div>
+                            <div class="mini-slot"><span>📷</span><img src="images/process-before-2.jpg" alt="Trước lớp học 2" loading="lazy" onerror="this.remove()"></div>
                         </div>
                     </div>
                 </details>
@@ -1481,10 +1375,10 @@
                     <summary><span class="step-num">2</span><span>Trong lớp học</span><span class="step-chevron">▾</span></summary>
                     <div class="step-body">
                         <ul>
-                            <li>Tham gia lớp cùng giáo viên</li>
-                            <li>Học từ các nguồn học liệu thực (authentic materials) xen kẽ cùng giáo trình</li>
-                            <li>Thực hành nghe/nói tiếng Anh và được chỉnh sửa sát sao theo điểm nghẽn của bản thân ngay tại lớp</li>
-                            <li>Cải thiện nỗi sợ và tư duy khi nói tiếng Anh</li>
+                            <li>Tham gia lớp cùng giáo viên.</li>
+                            <li>Học từ các nguồn học liệu thực (authentic materials) xen kẽ cùng giáo trình.</li>
+                            <li>Thực hành nghe/nói tiếng Anh và được chỉnh sửa sát sao theo điểm nghẽn của bản thân ngay tại lớp.</li>
+                            <li>Cải thiện nỗi sợ và tư duy khi nói tiếng Anh.</li>
                         </ul>
                         <div class="mini-photos">
                             <div class="mini-slot"><span>📷</span><img src="images/process-during-1.jpg" alt="Trong lớp học 1" loading="lazy" onerror="this.remove()"></div>
@@ -1496,10 +1390,10 @@
                     <summary><span class="step-num">3</span><span>Sau lớp học</span><span class="step-chevron">▾</span></summary>
                     <div class="step-body">
                         <ul>
-                            <li>Ôn tập theo hướng dẫn giáo viên</li>
-                            <li>Thực hiện bài tập nghe/nói/ngữ pháp/từ vựng và nộp theo hạn được đưa ra</li>
-                            <li>Luyện tập thêm qua các hoạt động tương tác ở Messenger/Zalo</li>
-                            <li>Nhận các gợi ý nguồn học bổ ích từ giáo viên</li>
+                            <li>Ôn tập theo hướng dẫn giáo viên.</li>
+                            <li>Thực hiện bài tập nghe/nói/ngữ pháp/từ vựng và nộp theo hạn được đưa ra.</li>
+                            <li>Luyện tập thêm qua các hoạt động tương tác ở Messenger/Zalo.</li>
+                            <li>Nhận các gợi ý nguồn học bổ ích từ giáo viên.</li>
                         </ul>
                         <div class="mini-photos">
                             <div class="mini-slot"><span>📷</span><img src="images/process-after-1.jpg" alt="Sau lớp học 1" loading="lazy" onerror="this.remove()"></div>
@@ -1509,11 +1403,9 @@
                 </details>
             </div>
         </section>
-
         <!-- 4. HỌC VIÊN TIẾN BỘ RA SAO? -->
         <section id="progress" class="section-block">
             <h2 class="section-heading">4. Học viên tiến bộ ra sao?</h2>
-
             <div class="student-progress-list">
                 <!-- Học viên 1 -->
                 <div class="student-showcase-row">
@@ -1535,7 +1427,6 @@
                         <span class="student-highlight-tag">✨ Vinh danh sự kiên trì</span>
                     </div>
                 </div>
-
                 <!-- Học viên 2 -->
                 <div class="student-showcase-row">
                     <div class="video-card-wrap">
@@ -1558,7 +1449,6 @@
                 </div>
             </div>
         </section>
-
         <!-- 5. HỌC VIÊN NÓI GÌ VỀ LỚP? (6 HÌNH ẢNH) -->
         <section id="feedback" class="section-block">
             <h2 class="section-heading">5. Học viên nói gì về lớp?</h2>
@@ -1588,7 +1478,6 @@
                 </a>
             </div>
         </section>
-
         <!-- 6. KẾT NỐI VỚI NHƯ QUA -->
         <section id="contact-section" class="section-block contact-box">
             <h2>6. Kết nối với Như qua:</h2>
@@ -1597,7 +1486,7 @@
                 <tbody>
                     <tr class="zalo-row">
                         <th scope="row">💬 Zalo</th>
-                        <td>070 383 1108 — Bấm để mở chat Zalo với Như</td>
+                        <td>070 383 1108 — Bấm để mở chat Zalo với Như.</td>
                         <td><a id="zaloBtn" href="https://zalo.me/0703831108" target="_blank" rel="noopener" class="btn-primary-pink">Nhắn Zalo →</a></td>
                     </tr>
                     <tr>
@@ -1627,91 +1516,208 @@
                 <img src="images/zalo.png" alt="Zalo QR Quỳnh Như" style="width: 190px; height: auto; border-radius: 16px; border: 2px solid var(--border-pink);">
             </div>
         </section>
-
         <!-- 7. CÁC CÂU HỎI THƯỜNG GẶP (FAQ PHÂN DANH MỤC) -->
         <section id="faq" class="section-block">
             <h2 class="section-heading">7. Các câu hỏi thường gặp (FAQ)</h2>
-
-            <!-- 1. Lộ trình -->
+            <!-- 1. Lộ trình & Lớp học -->
             <div class="faq-category">
-                <h3 class="faq-category-title">1. Lộ trình</h3>
+                <h3 class="faq-category-title">1. Lộ trình &amp; Lớp học</h3>
                 <div class="faq-item open" onclick="this.classList.toggle('open')">
+                    <div class="faq-q"><span>Nên học Khoá phát âm IPA trước hay học Khoá giao tiếp luôn?</span><span>+</span></div>
+                    <div class="faq-a">
+                        <p>Trong Khoá giao tiếp vốn có chặng về phát âm IPA, nhưng chỉ ở mức cơ bản để giúp người học chuẩn hoá việc đọc/nghe/nói và hỗ trợ cho quá trình học giao tiếp sau này.</p>
+                        <p>Còn Khoá IPA sẽ đi sâu hơn vào các kiến thức phát âm, các âm IPA cùng các mẹo riêng để người học vận dụng và tự sửa phát âm, phục vụ việc giao tiếp hiệu quả hơn hoặc đạt điểm phát âm cao hơn khi thi các chứng nhận (IELTS, TOEIC, vv.).</p>
+                        <p>Nếu bạn chưa rõ mình phù hợp với lộ trình nào, hãy nhắn cho Như qua Zalo để được hỗ trợ nhé!</p>
+                    </div>
+                </div>
+                <div class="faq-item" onclick="this.classList.toggle('open')">
+                    <div class="faq-q"><span>Lớp tập trung vào kỹ năng nào?</span><span>+</span></div>
+                    <div class="faq-a">
+                        <p>Lớp tập trung nhiều vào kỹ năng Nghe - Nói nhằm phát triển khả năng giao tiếp tiếng Anh. Các kỹ năng khác như Đọc - Viết cũng được hướng dẫn trong lớp dưới dạng phụ trợ.</p>
+                        <p>Bên cạnh đó, các kỹ thuật như học từ vựng, luyện nghe, vv. vẫn được chú trọng để giúp người học tiến bộ toàn diện hơn.</p>
+                    </div>
+                </div>
+                <div class="faq-item" onclick="this.classList.toggle('open')">
                     <div class="faq-q"><span>Lộ trình học kéo dài bao lâu?</span><span>+</span></div>
-                    <div class="faq-a">Tuỳ theo từng khoá và mục tiêu: Ở khoá giao tiếp, 1:1 sẽ dao động từ 3-6 tháng+, 1:6 sẽ là 46 buổi (gần sáu tháng). Khoá phát âm IPA: lớp 1:6 gồm 8 buổi, lớp tự học dự kiến dài 16 buổi và tuỳ theo nhịp tự học của người học, sẽ kéo dài 1 tháng đến 1 tháng rưỡi.</div>
+                    <div class="faq-a">
+                        <p>Tuỳ theo từng khoá và mục tiêu:</p>
+                        <p>• <strong>Ở khoá giao tiếp:</strong> Lớp 1:1 dao động từ 3-6 tháng+ // Lớp 1:6 gồm 46 buổi (gần 6 tháng).</p>
+                        <p>• <strong>Ở khoá phát âm IPA:</strong> Lớp 1:6 gồm 8 buổi // Lớp tự học dự kiến dài 16 buổi và tuỳ theo nhịp tự học của mỗi người.</p>
+                    </div>
                 </div>
                 <div class="faq-item" onclick="this.classList.toggle('open')">
                     <div class="faq-q"><span>Có thể cá nhân hoá lộ trình theo mục tiêu riêng không (phỏng vấn, thuyết trình, giao tiếp công việc)?</span><span>+</span></div>
-                    <div class="faq-a">Có. Với lớp 1:6, Như sẽ tập trung vào giao tiếp và thuyết trình. Còn đặc biệt ở lớp 1:1, Như sẽ điều chỉnh chủ đề, tốc độ và bài luyện tập sát với tình huống thực tế của người học.</div>
+                    <div class="faq-a">
+                        <p>Tuỳ theo lớp. Với lớp 1:6, Như sẽ tập trung vào giao tiếp và thuyết trình.</p>
+                        <p>Còn ở lớp 1:1, Như sẽ điều chỉnh chủ đề, tốc độ và bài luyện tập sát với tình huống thực tế của người học.</p>
+                    </div>
                 </div>
                 <div class="faq-item" onclick="this.classList.toggle('open')">
-                    <div class="faq-q"><span>Nên học Khoá phát âm IPA trước hay học Khoá giao tiếp luôn?</span><span>+</span></div>
-                    <div class="faq-a">Nếu bạn còn đọc sai nhiều âm cơ bản hoặc nghe không rõ từ quen thuộc, học IPA trước sẽ giúp nền vững nhanh hơn. Sau buổi test đầu vào 30’, Như sẽ tư vấn phương án phù hợp nhất cho bạn.</div>
+                    <div class="faq-q"><span>Khi đăng ký học, có cần phải đi hết 3 chặng Phát âm - Phản xạ - Giao tiếp hay không?</span><span>+</span></div>
+                    <div class="faq-a">
+                        <p>Tuỳ theo lớp. Nếu bạn học lớp IPA thì chỉ học phát âm; với lớp 1:1 thì tuỳ vào năng lực đầu vào của bạn mà Như sẽ thêm hoặc bớt các chặng cần học.</p>
+                        <p>Còn ở lớp 1:6 giao tiếp thì buộc phải đi hết 3 chặng (46 buổi).</p>
+                    </div>
+                </div>
+                <div class="faq-item" onclick="this.classList.toggle('open')">
+                    <div class="faq-q"><span>Có thể bỏ qua 1 hay 2 chặng đầu của lớp 1:6 giao tiếp và đăng ký chặng thứ 3 thôi không?</span><span>+</span></div>
+                    <div class="faq-a">
+                        <p>Như xin lỗi rằng hiện tại chưa hỗ trợ được. Như hiểu rằng có thể bạn đã có nền tảng phát âm hay phản xạ ổn, hoặc đã học qua IPA rồi nên chỉ muốn tìm lớp luyện nói giao tiếp. Tuy nhiên, mỗi lớp giao tiếp sẽ khoá đăng ký sau khi nhận đủ 6 học viên và không nhận thêm (trừ trường hợp có học viên nghỉ ngang và lớp trống chỗ), nhằm giữ không khí đoàn kết và hiệu quả cho cả lớp.</p>
+                        <p>Dù vậy, Như có nhận lớp 1:2 hoặc 1:3; bạn có thể rủ thêm bạn bè, người thân có cùng định hướng để đăng ký chung. Về học phí hay học thử, bạn cứ liên hệ Như qua Zalo để được hỗ trợ nhé.</p>
+                    </div>
+                </div>
+                <div class="faq-item" onclick="this.classList.toggle('open')">
+                    <div class="faq-q"><span>Ngoài lớp 1:1 và 1:6, Như có lớp khác không?</span><span>+</span></div>
+                    <div class="faq-a">
+                        <p>Như có nhận lớp 1:2 hoặc 1:3; bạn có thể tìm thêm bạn bè, người thân có cùng định hướng để đăng ký lớp. Về học phí hay học thử, bạn có thể liên hệ Như qua Zalo để Như hỗ trợ ạ.</p>
+                    </div>
+                </div>
+                <div class="faq-item" onclick="this.classList.toggle('open')">
+                    <div class="faq-q"><span>Lớp này có phục vụ việc thi chứng nhận tiếng Anh (IELTS, TOEIC, vv.) không?</span><span>+</span></div>
+                    <div class="faq-a">
+                        <p>Không hẳn. Kiến thức của Như chủ yếu phục vụ cho giao tiếp ứng dụng đời sống và môi trường làm việc. Tuy nhiên, tư duy, lý thuyết và thực hành ở chặng phát âm hay giao tiếp vẫn có thể tạo nền tảng tốt về sau nếu bạn muốn học và thi chứng nhận, miễn là bạn tập trung học và hoàn thành bài tập nghiêm túc.</p>
+                    </div>
+                </div>
+                <div class="faq-item" onclick="this.classList.toggle('open')">
+                    <div class="faq-q"><span>Có cam kết đầu ra hay không?</span><span>+</span></div>
+                    <div class="faq-a">
+                        <p>Như không cam kết đầu ra vì kết quả học còn tuỳ thuộc vào từng cá nhân. Có thể trong giai đoạn đó người học quá bận nên chưa tham gia đủ buổi hay làm bài tập đều đặn, khiến tiến trình bị trì hoãn hoặc chững lại, nên rất khó để Như đảm bảo đầu ra cố định cho bạn.</p>
+                    </div>
+                </div>
+                <div class="faq-item" onclick="this.classList.toggle('open')">
+                    <div class="faq-q"><span>Sau khi hoàn thành lớp học, người học nhận được gì?</span><span>+</span></div>
+                    <div class="faq-a">
+                        <p>Sau khi lớp kết thúc, người học sẽ: Cải thiện kỹ năng phát âm tiếng Anh • Biết cách triển khai ý và xây dựng câu từ trong giao tiếp • Xây dựng sự tự tin khi nói tiếng Anh.</p>
+                        <p>Ngoài ra, khi kết thúc các lớp nhóm, Như thường gửi tặng mỗi người học 1 buổi gặp online 1:1 nhằm định hướng việc học tiếp theo và hỗ trợ tìm kiếm giáo viên nếu bạn có dự định học nâng cao hoặc luyện thi chứng nhận tiếng Anh.</p>
+                    </div>
                 </div>
             </div>
-
             <!-- 2. Học phí -->
             <div class="faq-category">
                 <h3 class="faq-category-title">2. Học phí</h3>
                 <div class="faq-item" onclick="this.classList.toggle('open')">
-                    <div class="faq-q"><span>Có thể đóng học phí theo tháng hoặc chia đợt không?</span><span>+</span></div>
-                    <div class="faq-a">Có. Học viên có thể lựa chọn đóng theo tháng hoặc chia thành nhiều đợt thanh toán linh hoạt để dễ cân đối chi tiêu.</div>
+                    <div class="faq-q"><span>Buổi học thử/demo có mất phí không?</span><span>+</span></div>
+                    <div class="faq-a">
+                        <p>Không mất phí, cũng không tính gộp phí khi bắt đầu học. Nói chung là hoàn toàn miễn phí — xem như một cơ hội để Như làm quen và hỗ trợ bạn, dù sau đó bạn có thể không đăng ký học cũng không sao 😉.</p>
+                    </div>
                 </div>
                 <div class="faq-item" onclick="this.classList.toggle('open')">
-                    <div class="faq-q"><span>Buổi học thử / test đầu vào 30’ có mất phí không?</span><span>+</span></div>
-                    <div class="faq-a">(Cập nhật chính sách phí test/demo tại đây — ví dụ: miễn phí tư vấn &amp; đánh giá năng lực đầu vào khi đăng ký trao đổi cùng Như).</div>
+                    <div class="faq-q"><span>Học phí bao gồm những gì?</span><span>+</span></div>
+                    <div class="faq-a">
+                        <p>Học phí bao gồm các buổi học, chấm chữa bài tập, nhận phản hồi và sửa lỗi ngay trên lớp cũng như sau lớp học. Người học không phải đóng thêm bất kỳ khoản phí nào khác.</p>
+                    </div>
                 </div>
                 <div class="faq-item" onclick="this.classList.toggle('open')">
-                    <div class="faq-q"><span>Học phí đã bao gồm tài liệu và chấm chữa bài tập chưa?</span><span>+</span></div>
-                    <div class="faq-a">Học viên được hỗ trợ định hướng tài liệu/học liệu thực tế và nhận phản hồi, sửa lỗi trên bài tập theo quy trình từng lớp.</div>
+                    <div class="faq-q"><span>Có thể đóng học phí theo tháng hoặc chia theo đợt không?</span><span>+</span></div>
+                    <div class="faq-a">
+                        <p>Như luôn hỗ trợ người học đóng phí theo tháng. Chỉ riêng với lớp 1:1, khi người học dự định học từ 3 tháng trở lên thì Như sẽ tính phí theo 1 gói (gồm từ 8 đến 24 buổi) để tiết kiệm chi phí, và bạn có thể chia ra đóng theo từng đợt.</p>
+                    </div>
+                </div>
+                <div class="faq-item" onclick="this.classList.toggle('open')">
+                    <div class="faq-q"><span>Học phí đóng vào ngày mấy hằng tháng?</span><span>+</span></div>
+                    <div class="faq-a">
+                        <p>Thường học phí sẽ được đóng vào ngày 5-10 hằng tháng. Mỗi tháng, Như sẽ gửi tin nhắn thông báo học phí cho lớp, bao gồm số ngày nghỉ, số ngày đã học và mức học phí cần đóng để người học nắm rõ và chuyển khoản.</p>
+                    </div>
+                </div>
+                <div class="faq-item" onclick="this.classList.toggle('open')">
+                    <div class="faq-q"><span>Nếu nghỉ trong quá trình học thì có được hoàn/trừ phí không?</span><span>+</span></div>
+                    <div class="faq-a">
+                        <p>Tuỳ trường hợp.</p>
+                        <p><strong>Với lớp nhóm 1:6:</strong> Tất cả trường hợp nghỉ xuất phát từ Như hay ngày lễ/tết của quốc gia đều sẽ được tính và trừ vào phí của tháng sau. Nếu nghỉ xuất phát từ cá nhân, Như sẽ không hoàn/trừ phí mà chỉ hỗ trợ ôn bài cũ ở buổi kế tiếp. Người học cũng cần báo nghỉ cho Như ít nhất 1 tiếng trước giờ học.</p>
+                        <p><strong>Với lớp 1:1:</strong> Tất cả trường hợp nghỉ xuất phát từ Như hay ngày lễ/tết của quốc gia đều sẽ được tính và trừ vào phí của tháng sau. Mỗi người học 1:1 có “Quỹ Ngày nghỉ” 3 ngày/tháng; nếu báo trước cho Như ít nhất 1 tiếng trước giờ học và nghỉ trong hạn mức 3 ngày này thì vẫn được hỗ trợ học bù hoặc trừ phí. Nếu nghỉ từ ngày thứ 4 trở đi (vượt quá số ngày nghỉ đã thoả thuận ban đầu), buổi nghỉ đó vẫn tính phí; tuy nhiên, Như sẽ luôn dựa theo tình hình thực tế để linh hoạt.</p>
+                    </div>
+                </div>
+                <div class="faq-item" onclick="this.classList.toggle('open')">
+                    <div class="faq-q"><span>Nếu đóng học phí rồi nhưng có việc bận đột xuất và xin nghỉ luôn thì có được hoàn/trừ phí không?</span><span>+</span></div>
+                    <div class="faq-a">
+                        <p>Tuỳ trường hợp.</p>
+                        <p>• Nếu người học chỉ học đúng 1 buổi và xin nghỉ thì sẽ được hoàn 100% tiền học phí đã đóng.</p>
+                        <p>• Nếu người học đã học từ 2 buổi trở lên thì sẽ không được hoàn học phí trong bất kỳ trường hợp nào.</p>
+                    </div>
                 </div>
             </div>
-
-            <!-- 3. Đối tượng người học -->
+            <!-- 3. Thông tin về người học -->
             <div class="faq-category">
-                <h3 class="faq-category-title">3. Đối tượng người học</h3>
+                <h3 class="faq-category-title">3. Thông tin về người học</h3>
                 <div class="faq-item" onclick="this.classList.toggle('open')">
                     <div class="faq-q"><span>Mất gốc tiếng Anh hoặc lâu ngày không dùng có học được không?</span><span>+</span></div>
-                    <div class="faq-a">Hoàn toàn được. Lớp đi từ nền tảng dễ hiểu, tạo tâm lý thoải mái để bạn không bị ngợp hay ngại nói sai.</div>
+                    <div class="faq-a">
+                        <p>Được. Lớp được thiết kế đi từ nền tảng đến nâng cao, dành cho học viên người lớn (sinh viên/người đi làm) mất gốc hoặc lâu không dùng tiếng Anh. Tại lớp, người học không chỉ nắm kiến thức phát âm hay giao tiếp mà còn tiếp cận các tình huống giao tiếp đời thực từ trải nghiệm của chính Như (chuyên viên tại cơ quan giáo dục Đông Nam Á), đồng thời được củng cố sự tự tin khi nói.</p>
+                    </div>
+                </div>
+                <div class="faq-item" onclick="this.classList.toggle('open')">
+                    <div class="faq-q"><span>Hay bị “đứng hình”, “sợ sai”, “ngại nói” thì có cải thiện được không?</span><span>+</span></div>
+                    <div class="faq-a">
+                        <p>Đây là điểm nghẽn phổ biến của tới 90% người học mà Như đang đồng hành. Các hoạt động, câu chuyện, lý thuyết và bài tập trong lớp đều được thiết kế để tháo gỡ rào cản này, tạo ra môi trường học an toàn giúp bạn cải thiện cả 3 vấn đề trên.</p>
+                    </div>
                 </div>
                 <div class="faq-item" onclick="this.classList.toggle('open')">
                     <div class="faq-q"><span>Người đi làm bận rộn, hay tăng ca có theo kịp lịch học không?</span><span>+</span></div>
-                    <div class="faq-a">Có. Với lớp 1:1 bạn có thể trao đổi linh hoạt lịch học; với lớp nhóm, luôn có bản ghi/tóm tắt bài học và hỗ trợ ôn tập để bạn không bị hụt mạch.</div>
+                    <div class="faq-a">
+                        <p>Có. Với lớp 1:1, người học có thể trao đổi linh hoạt về lịch học; với lớp nhóm, luôn có bản ghi hình và tin nhắn tóm tắt bài học sau mỗi buổi giúp bạn nắm bài và ôn tập liên tục. Bên cạnh đó, các lớp đều có hệ thống bài tập sát sao và Như luôn linh hoạt điều chỉnh chương trình sao cho phù hợp nhất với người học theo từng giai đoạn.</p>
+                    </div>
                 </div>
                 <div class="faq-item" onclick="this.classList.toggle('open')">
-                    <div class="faq-q"><span>Mình hay bị "đứng hình" hoặc sợ sai khi nói tiếng Anh thì có cải thiện được không?</span><span>+</span></div>
-                    <div class="faq-a">Đây là điểm nghẽn rất phổ biến. Như thiết kế hoạt động rèn phản xạ từ câu/ý ngắn, sửa lỗi trọng tâm và tạo môi trường an toàn để bạn tự tin hơn từng tuần.</div>
+                    <div class="faq-q"><span>Học sinh cấp 1-2-3 có thể theo học không?</span><span>+</span></div>
+                    <div class="faq-a">
+                        <p>Như rất cảm ơn sự tin tưởng của cô/chú/anh/chị. Tuy nhiên, Như không chuyên giảng dạy tệp học sinh nhỏ tuổi (cấp 1 &amp; 2) nên nếu nhận lớp có thể không giúp các con/em đạt kết quả như ý; nếu cần tìm giáo viên dạy trẻ em, cô/chú/anh/chị có thể nhắn Như qua Zalo để Như hỗ trợ tìm giúp.</p>
+                        <p>Còn với các bạn cấp 3, nếu quan tâm cải thiện phát âm - giao tiếp thì có thể nhắn Như để trao đổi thêm thông tin và đăng ký lớp.</p>
+                    </div>
                 </div>
             </div>
-
-            <!-- 4. Quá trình theo học -->
+            <!-- 4. Quá trình học -->
             <div class="faq-category">
-                <h3 class="faq-category-title">4. Quá trình theo học</h3>
+                <h3 class="faq-category-title">4. Quá trình học</h3>
                 <div class="faq-item" onclick="this.classList.toggle('open')">
-                    <div class="faq-q"><span>Bận đột xuất hoặc nghỉ học thì được hỗ trợ thế nào?</span><span>+</span></div>
-                    <div class="faq-a">Lớp 1:1 được hỗ trợ sắp xếp lại lịch theo thoả thuận; lớp nhóm có video ghi hình/tóm tắt nội dung buổi học và gợi ý phần cần ôn trước buổi sau.</div>
+                    <div class="faq-q"><span>Lớp học diễn ra trên nền tảng nào và có tương tác sau giờ học không?</span><span>+</span></div>
+                    <div class="faq-a">
+                        <p>Đa số các lớp hiện tại học online qua Zoom, bài tập được ghi nhận qua Google Sheet, và trao đổi giữa giáo viên - học viên diễn ra qua Zalo và Messenger.</p>
+                        <p>Sau giờ học, Như vẫn khuyến khích tương tác thông qua các bài tập ngắn (ghi âm, gửi tin nhắn theo một đề bài nhất định) hoặc chia sẻ nguồn học liệu qua lại để cùng giúp nhau tiến bộ (nếu học lớp nhóm). Việc tương tác này giúp người học được tiếp xúc với tiếng Anh liên tục và giữ nhịp tiến bộ đều đặn.</p>
+                    </div>
+                </div>
+                <div class="faq-item" onclick="this.classList.toggle('open')">
+                    <div class="faq-q"><span>Hệ thống bài tập của lớp ra sao?</span><span>+</span></div>
+                    <div class="faq-a">
+                        <p>Hệ thống bài tập của lớp bao gồm làm video và thực hành bài tập ra giấy/docs.</p>
+                        <p>Bài tập kết hợp nhiều hình thức như quay video, chép chính tả ra giấy, làm bài qua docs/giấy, ghi âm ngắn gửi qua Zalo, vv. nhằm giữ không khí thoải mái, không gò bó và giúp người học tiếp cận, sử dụng tiếng Anh ở nhiều dạng khác nhau.</p>
+                    </div>
                 </div>
                 <div class="faq-item" onclick="this.classList.toggle('open')">
                     <div class="faq-q"><span>Mỗi tuần cần dành bao nhiêu thời gian tự học ngoài giờ lên lớp?</span><span>+</span></div>
-                    <div class="faq-a">Không cần ép quá sức — chỉ cần duy trì đều đặn khoảng 15–30 phút/ngày để luyện nghe, làm bài tập ngắn và tương tác trên nhóm học là đã thấy sự khác biệt.</div>
+                    <div class="faq-a">
+                        <p>Tuỳ theo giai đoạn cá nhân của người học:</p>
+                        <p>• <strong>Trong thời gian thấp điểm của công việc/học tập:</strong> Như khuyến khích dành ít nhất 30 phút mỗi ngày (hoặc mỗi lần học), bao gồm làm bài tập về nhà, tương tác trên nhóm học và tự học.</p>
+                        <p>• <strong>Trong thời gian cao điểm bận rộn:</strong> Như không ép người học quá sức mà đề xuất duy trì tối thiểu 15 phút mỗi ngày hoặc 15 phút cách ngày.</p>
+                        <p>Miễn là đừng để nhịp học bị gián đoạn quá lâu, và hãy nhớ rằng chỉ học trên lớp thôi thì chưa đủ.</p>
+                    </div>
                 </div>
                 <div class="faq-item" onclick="this.classList.toggle('open')">
-                    <div class="faq-q"><span>Lớp học diễn ra trên nền tảng nào và có tương tác sau giờ học không?</span><span>+</span></div>
-                    <div class="faq-a">Các buổi học trực tuyến được kết nối thuận tiện, kèm hỗ trợ &amp; tương tác thêm qua Zalo/Messenger để học viên duy trì thói quen dùng tiếng Anh.</div>
+                    <div class="faq-q"><span>Bận đột xuất hoặc nghỉ học thì được hỗ trợ thế nào?</span><span>+</span></div>
+                    <div class="faq-a">
+                        <p>Với tất cả các lớp, người học cần thông báo nghỉ cho Như ít nhất 1 tiếng trước khi giờ học diễn ra.</p>
+                        <p><strong>Với lớp nhóm 1:6:</strong> Tất cả trường hợp nghỉ xuất phát từ Như hay ngày lễ/tết của quốc gia đều sẽ được tính và trừ vào phí của tháng sau. Nếu nghỉ xuất phát từ cá nhân, Như sẽ không hoàn/trừ phí mà chỉ hỗ trợ ôn bài cũ ở buổi kế tiếp.</p>
+                        <p><strong>Với lớp 1:1:</strong> Tất cả trường hợp nghỉ xuất phát từ Như hay ngày lễ/tết của quốc gia đều sẽ được tính và trừ vào phí của tháng sau. Mỗi người học 1:1 có “Quỹ Ngày nghỉ” 3 ngày/tháng; nếu nghỉ trong hạn mức 3 ngày này thì vẫn được hỗ trợ học bù hoặc trừ phí. Nếu nghỉ từ ngày thứ 4 trở đi (vượt quá số ngày nghỉ đã thoả thuận ban đầu), buổi nghỉ đó vẫn tính phí; tuy nhiên, Như sẽ luôn dựa theo tình hình thực tế để linh hoạt.</p>
+                    </div>
+                </div>
+                <div class="faq-item faq-featured" onclick="this.classList.toggle('open')">
+                    <div class="faq-q"><span>✨ Nếu gặp khó khăn trong quá trình học thì có thể làm gì?</span><span>+</span></div>
+                    <div class="faq-a">
+                        <p>Hãy cho Như biết! Như rất mong bạn có thể chia sẻ bằng cách nhắn tin hoặc hẹn gặp mặt online/offline càng sớm càng tốt. Như vẫn luôn chủ động nhắn tin hỏi han sau lớp và rất yêu thích việc đó, nhưng đôi khi cũng giữ khoảng cách để không làm phiền bạn quá nhiều.</p>
+                        <p>Tuy nhiên, Như không bao giờ cảm thấy phiền khi các thành viên trong lớp nhắn tin tìm kiếm lời khuyên hay lời giải đáp cho việc học tiếng Anh cũng như một số vấn đề cá nhân khác.</p>
+                        <p>Nên hãy nhắn cho Như biết càng sớm càng tốt ❤️. Xin cảm ơn bạn rất nhiều!</p>
+                    </div>
                 </div>
             </div>
         </section>
     </div>
-
     <!-- VIEW 2: TRANG KHOÁ HỌC RIÊNG (SWITCH GIAO TIẾP / PHÁT ÂM IPA) -->
     <div id="view-courses-page" class="view-section">
         <button type="button" onclick="switchView('home')" class="btn-secondary-pink" style="margin-bottom: 20px;">← Quay lại trang chủ</button>
-
         <section class="section-block">
-            <h2 class="section-heading">Khoá học tại Alo Nhu Speaking</h2>
+            <h2 class="section-heading">Khoá học của Như</h2>
             <p style="color: var(--text-muted); margin-bottom: 18px;">
-                Chuyển đổi nhanh giữa <strong>Khoá giao tiếp</strong> và <strong>Khoá phát âm IPA</strong> ngay dưới đây (bạn có thể cập nhật nội dung chi tiết từng lớp sau).
+                Chuyển đổi để xem chi tiết của <strong>Khoá giao tiếp</strong> và <strong>Khoá phát âm IPA</strong> ngay dưới đây.
             </p>
-
             <div class="course-switch-bar" role="tablist" aria-label="Chọn nhóm khoá học">
                 <button type="button" id="switch-comm" class="course-switch-btn active" onclick="setCourseTrack('comm')">
                     🗣️ Khoá giao tiếp
@@ -1720,69 +1726,138 @@
                     🔤 Khoá phát âm IPA
                 </button>
             </div>
-
             <!-- Danh sách lớp thuộc Khoá giao tiếp -->
             <div id="track-comm" class="cards-row">
                 <div id="detail-class11" class="course-tab-card">
                     <h3>Lớp 1:1</h3>
-                    <p>Lộ trình cá nhân hoá 1 kèm 1 theo mục tiêu, trình độ và lịch sinh hoạt riêng của học viên.</p>
-                    <ul class="benefit-list">
-                        <li>• <strong>Thông tin lộ trình:</strong> (Nhập chi tiết các giai đoạn / thời lượng tại đây)</li>
-                        <li>• <strong>Học phí &amp; gói học:</strong> (Nhập bảng gói học &amp; ưu đãi tại đây)</li>
-                    </ul>
-                    <div style="margin-top: 18px;">
-                        <a href="#contact-section" onclick="switchView('home', 'contact-section')" class="btn-primary-pink">Xem chi tiết &amp; học phí →</a>
+                    <p class="justify-text">Lộ trình cá nhân hoá theo mục tiêu và thiết kế theo nhu cầu riêng của người học, hỗ trợ xây dựng thói quen tự học tiếng Anh bền vững.</p>
+
+                    <div class="preview-accordion">
+                        <button type="button" class="preview-toggle-btn" onclick="togglePreview(this)">
+                            <span>Thông tin lộ trình (3-6 tháng)</span>
+                            <span class="toggle-sign">+</span>
+                        </button>
+                        <div class="preview-content">
+                            <p class="muted-note">*Lưu ý: Ở lớp 1:1, lộ trình có thể được điều chỉnh thêm/bớt tuỳ theo nhu cầu/học lực của người học, không nhất thiết đi đầy đủ hết cả 3 chặng 😊.</p>
+                            <ul>
+                                <li class="justify-text"><strong>Phát âm:</strong> Đi từ gốc với kiến thức về phát âm và bảng IPA • Luyện tập kỹ năng nghe • Trau dồi từ vựng căn bản • Xây dựng thói quen và củng cố tâm lí tự tin khi nói tiếng Anh.</li>
+                                <li class="justify-text"><strong>Phản xạ:</strong> Rèn luyện khả năng nghe-bắt từ khoá • Học cách xây dựng câu trả lời từ ngắn đến dài • Tăng thực hành &amp; va chạm với tiếng Anh.</li>
+                                <li class="justify-text"><strong>Giao tiếp:</strong> Học đa dạng chủ đề trong đời sống • Rèn khả năng triển khai ý và sắp xếp câu từ • Thực hành nói mỗi buổi học với nhiều loại câu hỏi và bài tập khác nhau • Tăng cường sự tự tin trong giao tiếp tiếng Anh.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="preview-accordion">
+                        <button type="button" class="preview-toggle-btn" onclick="togglePreview(this)">
+                            <span>Hệ thống bài tập về nhà</span>
+                            <span class="toggle-sign">+</span>
+                        </button>
+                        <div class="preview-content">
+                            <ul>
+                                <li>Bài tập luyện nói (quay video &amp; ghi âm).</li>
+                                <li>Bài tập luyện nghe (chép chính tả, nghe &amp; tóm tắt video, vv.).</li>
+                                <li>Bài tập bổ trợ khác (ngữ pháp, từ vựng, vv.).</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="tuition-box">
+                        <p style="margin: 0 0 6px;"><strong>Học phí:</strong> 3.400.000 VND/1 tháng/8 buổi, 1 tuần/2 buổi, 1 buổi/60 phút.</p>
+                        <p class="muted-note" style="margin: 0;">(Nếu có dự định học từ 3 tháng trở lên, bạn hãy <a href="https://zalo.me/0703831108" target="_blank" rel="noopener" class="zalo-highlight-link">nhắn Như qua Zalo</a> để được hỗ trợ chi phí nhé).</p>
                     </div>
                 </div>
 
                 <div id="detail-class16-comm" class="course-tab-card">
                     <h3>Lớp nhóm 1:6</h3>
-                    <p>Lớp giao tiếp nhóm nhỏ 6 học viên, tăng cường tương tác nói đều đặn và chi phí linh hoạt.</p>
-                    <ul class="benefit-list">
-                        <li>• <strong>Thông tin lộ trình:</strong> (Nhập lịch học / số buổi / chủ đề tại đây)</li>
-                        <li>• <strong>Học phí &amp; gói học:</strong> (Nhập học phí &amp; lịch khai giảng tại đây)</li>
-                    </ul>
-                    <div style="margin-top: 18px;">
-                        <a href="#contact-section" onclick="switchView('home', 'contact-section')" class="btn-primary-pink">Xem chi tiết &amp; học phí →</a>
+                    <p class="justify-text">Học cùng nhóm nhỏ 6 thành viên, có đồng đội cùng thực hành, giảm áp lực trong việc học.</p>
+
+                    <div class="preview-accordion">
+                        <button type="button" class="preview-toggle-btn" onclick="togglePreview(this)">
+                            <span>Thông tin lộ trình (46 buổi – gần 6 tháng)</span>
+                            <span class="toggle-sign">+</span>
+                        </button>
+                        <div class="preview-content">
+                            <p class="muted-note">*Lưu ý: Ở lớp 1:6 sẽ đi qua lộ trình như bên dưới 😊.</p>
+                            <ul>
+                                <li class="justify-text"><strong>Phát âm (12 buổi):</strong> Học về IPA 44 âm kèm các kiến thức khác về phát âm • Trau dồi từ vựng • Luyện kỹ năng nghe và thói quen phát âm đúng.</li>
+                                <li class="justify-text"><strong>Phản xạ (8 buổi):</strong> Rèn luyện khả năng nghe-bắt từ khoá với câu chuyện • Trau dồi cấu trúc &amp; từ vựng • Học cách xây dựng câu trả lời từ ngắn đến dài.</li>
+                                <li class="justify-text"><strong>Giao tiếp (26 buổi):</strong> Làm quen và tiếp xúc đa dạng chủ đề trong đời sống • Rèn khả năng triển khai ý, sắp xếp câu từ, và đặt câu hỏi trong hội thoại • Thực hành nói mỗi buổi cùng giáo viên &amp; người học khác • Tăng cường sự tự tin trong giao tiếp tiếng Anh.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="preview-accordion">
+                        <button type="button" class="preview-toggle-btn" onclick="togglePreview(this)">
+                            <span>Hệ thống bài tập về nhà</span>
+                            <span class="toggle-sign">+</span>
+                        </button>
+                        <div class="preview-content">
+                            <ul>
+                                <li>Bài tập luyện nói (quay video &amp; ghi âm).</li>
+                                <li>Bài tập luyện nghe (chép chính tả, nghe &amp; tóm tắt video, vv.).</li>
+                                <li>Bài tập bổ trợ khác (ngữ pháp, từ vựng, vv.).</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="tuition-box">
+                        <p style="margin: 0;"><strong>Học phí:</strong> 1.600.000 VND/1 tháng/8 buổi, 1 tuần/2 buổi cố định, 1 buổi/1h30’.</p>
                     </div>
                 </div>
             </div>
-
             <!-- Danh sách lớp thuộc Khoá phát âm IPA -->
             <div id="track-ipa" class="cards-row" style="display: none;">
                 <div id="detail-ipa16" class="course-tab-card">
-                    <span class="soon-badge chip">8 buổi</span>
                     <h3>Lớp IPA 1:6</h3>
-                    <p>Khoá phát âm nhóm nhỏ 6 người trong 8 buổi, tập trung bảng phiên âm IPA và khẩu hình chuẩn.</p>
-                    <ul class="benefit-list">
-                        <li>• <strong>Thông tin lộ trình:</strong> (Nhập chi tiết nội dung 8 buổi tại đây)</li>
-                        <li>• <strong>Học phí:</strong> (Nhập học phí &amp; ưu đãi sớm tại đây)</li>
-                    </ul>
-                    <div style="margin-top: 18px;">
-                        <a href="#contact-section" onclick="switchView('home', 'contact-section')" class="btn-primary-pink">Xem chi tiết &amp; học phí →</a>
+                    <p class="justify-text">Học cùng nhóm nhỏ 6 người và lộ trình 8 buổi tinh gọn tập trung vào bảng phiên âm quốc tế IPA và kiến thức trọng yếu về phát âm tiếng Anh (accent Anh-Mỹ).</p>
+
+                    <div class="preview-accordion">
+                        <button type="button" class="preview-toggle-btn" onclick="togglePreview(this)">
+                            <span>Thông tin lộ trình (8 buổi)</span>
+                            <span class="toggle-sign">+</span>
+                        </button>
+                        <div class="preview-content">
+                            <ul>
+                                <li><strong>Buổi 1-2-3:</strong> Học về nguyên âm đơn và nguyên âm đôi.</li>
+                                <li><strong>Buổi 4-5-6-7:</strong> Học về phụ âm.</li>
+                                <li><strong>Buổi 8:</strong> Học về âm đuôi (-s/-es và -ed).</li>
+                            </ul>
+                            <p class="justify-text" style="margin: 8px 0 0;">Ở mỗi buổi, bài học sẽ có đính kèm ít nhất 1 kiến thức về phát âm để người học không chỉ hiểu về IPA, còn nắm được khi nào nối-lướt, nhấn nhá, và luyện tập ngữ điệu.</p>
+                        </div>
+                    </div>
+
+                    <div class="preview-accordion">
+                        <button type="button" class="preview-toggle-btn" onclick="togglePreview(this)">
+                            <span>Hệ thống bài tập về nhà</span>
+                            <span class="toggle-sign">+</span>
+                        </button>
+                        <div class="preview-content">
+                            <ul>
+                                <li>Bài tập luyện nói (quay video &amp; ghi âm).</li>
+                                <li>Bài tập luyện nghe (chép chính tả, nghe &amp; tóm tắt video, vv.).</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="tuition-box">
+                        <p style="margin: 0;"><strong>Học phí:</strong> 500.000 VND/8 buổi, 1 tuần/2 buổi cố định, 1 buổi/1h30’.</p>
                     </div>
                 </div>
 
                 <div id="detail-self-study" class="course-tab-card">
                     <span class="soon-badge">Coming soon</span>
                     <h3>Lớp tự học</h3>
-                    <p>Chương trình tự học nền tảng phát âm &amp; giao tiếp chủ động theo nhịp cá nhân.</p>
-                    <ul class="benefit-list">
-                        <li>• <strong>Thông tin lộ trình:</strong> (Nhập cấu trúc bài học tự học tại đây)</li>
-                        <li>• <strong>Học phí:</strong> (Nhập thông tin mở bán / đăng ký sớm tại đây)</li>
-                    </ul>
-                    <div style="margin-top: 18px;">
-                        <a href="#contact-section" onclick="switchView('home', 'contact-section')" class="btn-primary-pink">Xem chi tiết &amp; học phí →</a>
+                    <p class="justify-text">Chương trình được thiết kế phù hợp cho người học sắp xếp <strong>thời gian tự học</strong>, có thể <strong>học bất kì lúc nào - ở bất kì đâu</strong>.</p>
+                    <div class="tuition-box">
+                        <p style="margin: 0;"><strong>Thông tin lộ trình, học phí, và các chi tiết khác:</strong> Sẽ được cập nhật sớm.</p>
                     </div>
                 </div>
             </div>
         </section>
     </div>
-
     <!-- VIEW 3: HỒ SƠ CHUYÊN MÔN -->
     <div id="view-portfolio" class="view-section">
         <button type="button" onclick="switchView('home')" class="btn-secondary-pink" style="margin-bottom: 20px;">← Quay lại trang chủ</button>
-
         <section class="section-block">
             <h2 class="section-heading">Hồ sơ chuyên môn — Trương Quỳnh Như</h2>
             <div class="info-card">
@@ -1791,7 +1866,6 @@
                 </p>
             </div>
         </section>
-
         <section class="section-block">
             <h2 class="section-heading">Kinh nghiệm &amp; Bằng cấp</h2>
             <div class="grid-2">
@@ -1802,18 +1876,16 @@
                         <li>• <strong>Giáo viên &amp; R&amp;D | Trung tâm Ngoại ngữ Pasal (2019 – 01/2024):</strong> Đứng lớp cho người đi làm - sinh viên, tham gia xây dựng chương trình phản xạ và hỗ trợ đào tạo giảng viên mới.</li>
                     </ul>
                 </div>
-
                 <div class="info-card">
                     <h3>Bằng cấp &amp; Chứng chỉ</h3>
                     <ul class="benefit-list">
-                        <li>• <strong>Cử nhân Ngôn ngữ Anh</strong> — Đại học Quốc tế, ĐHQG-HCM</li>
-                        <li>• <strong>IELTS Academic 7.5</strong> (Speaking 7.5)</li>
-                        <li>• <strong>Chứng chỉ TESOL 120h</strong></li>
+                        <li>• <strong>Cử nhân Ngôn ngữ Anh</strong> — Đại học Quốc tế, ĐHQG-HCM.</li>
+                        <li>• <strong>IELTS Academic 7.5</strong> (Speaking 7.5).</li>
+                        <li>• <strong>Chứng chỉ TESOL 120h</strong>.</li>
                     </ul>
                 </div>
             </div>
         </section>
-
         <section class="section-block">
             <h2 class="section-heading">Chuỗi Workshop IPA 101 &amp; Cộng đồng</h2>
             <div class="grid-3">
@@ -1834,7 +1906,6 @@
                 </div>
             </div>
         </section>
-
         <section class="section-block">
             <h2 class="section-heading">Khoảnh khắc lớp học</h2>
             <div class="gallery-grid">
@@ -1850,18 +1921,14 @@
             </div>
         </section>
     </div>
-
 </main>
-
 <footer>
     <button type="button" class="btn-secondary-pink back-top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">↑ Quay lại đầu trang</button>
     <div>Alo Nhu Speaking • Trương Quỳnh Như</div>
 </footer>
-
 <button type="button" id="soundToggle" class="sound-toggle" aria-label="Bật/tắt âm thanh" title="Bật/tắt âm thanh">🔊</button>
-
 <script>
-    // Toggle dropdown xem trước thông tin cơ bản ngay trên thẻ khoá ở Trang chủ
+    // Toggle dropdown xem trước thông tin cơ bản
     function togglePreview(btn) {
         const content = btn.nextElementSibling;
         const sign = btn.querySelector('.toggle-sign');
@@ -1869,14 +1936,21 @@
         const isOpen = content.classList.toggle('open');
         if (sign) sign.textContent = isOpen ? '−' : '+';
     }
-
+    // Mở trang Khoá học ở tab mới khi bấm "Xem thêm chi tiết →"
+    function openCourseInNewTab(event, track) {
+        event.preventDefault();
+        const url = new URL(window.location.href);
+        url.searchParams.set('view', 'courses');
+        url.searchParams.set('track', track || 'comm');
+        url.hash = '';
+        window.open(url.toString(), '_blank', 'noopener');
+    }
     // Chuyển đổi qua trang Khoá học riêng và chọn tab Giao tiếp / Phát âm IPA
     function setCourseTrack(track) {
         const commBtn = document.getElementById('switch-comm');
         const ipaBtn = document.getElementById('switch-ipa');
         const commBox = document.getElementById('track-comm');
         const ipaBox = document.getElementById('track-ipa');
-
         if (track === 'ipa') {
             commBtn.classList.remove('active');
             ipaBtn.classList.add('active');
@@ -1889,7 +1963,6 @@
             commBox.style.display = 'grid';
         }
     }
-
     function openCoursesPage(track, targetCardId) {
         switchView('courses');
         setCourseTrack(track || 'comm');
@@ -1900,13 +1973,11 @@
             }, 80);
         }
     }
-
     // Hiệu ứng hoa rơi trên nền hồng phấn kem sữa
     function startFlowerFall() {
         const container = document.getElementById('petal-container');
         if (!container) return;
         const flowers = ['🌸', '🌼', '🌷'];
-
         setInterval(() => {
             const petal = document.createElement('div');
             petal.className = 'petal';
@@ -1915,11 +1986,9 @@
             petal.style.fontSize = (16 + Math.random() * 12) + 'px';
             petal.style.animationDuration = (4.5 + Math.random() * 3.5) + 's';
             container.appendChild(petal);
-
             setTimeout(() => petal.remove(), 8500);
         }, 550);
     }
-
     // Chuyển đổi view hoặc cuộn tới section ngay trên trang chủ
     function switchView(viewName, scrollToId) {
         const targetMap = {
@@ -1927,13 +1996,11 @@
             courses: 'view-courses-page',
             portfolio: 'view-portfolio'
         };
-
         document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
         const targetEl = document.getElementById(targetMap[viewName] || 'view-home');
         if (targetEl) {
             targetEl.classList.add('active');
         }
-
         if (scrollToId) {
             setTimeout(() => {
                 const el = document.getElementById(scrollToId);
@@ -1943,7 +2010,6 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
     }
-
     // Âm thanh nhẹ khi rê chuột / bấm vào thẻ khoá học
     let audioCtx = null, soundOn = true;
     function ensureAudio() {
@@ -1978,8 +2044,18 @@
         e.currentTarget.textContent = soundOn ? '🔊' : '🔇';
         if (soundOn) { ensureAudio(); sfx.hover(); }
     });
-
-    window.addEventListener('DOMContentLoaded', startFlowerFall);
+    // Kiểm tra query params khi mở sang tab mới (ví dụ ?view=courses&track=comm)
+    window.addEventListener('DOMContentLoaded', () => {
+        startFlowerFall();
+        const params = new URLSearchParams(window.location.search);
+        const viewParam = params.get('view');
+        const trackParam = params.get('track');
+        if (viewParam === 'courses') {
+            openCoursesPage(trackParam || 'comm');
+        } else if (viewParam === 'portfolio') {
+            switchView('portfolio');
+        }
+    });
 </script>
 </body>
 </html>

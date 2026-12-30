@@ -504,74 +504,6 @@
             font-weight: 600;
             margin-top: 8px;
         }
-        .photo-slot { cursor: zoom-in; background: var(--white); }
-.photo-slot.no-img { cursor: default; background: var(--pink-lightest); }
-.photo-slot.doc img { object-fit: contain; background: #fff; }
-.zoom-btn {
-    position: absolute;
-    right: 10px;
-    bottom: 10px;
-    z-index: 2;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    border: 1.5px solid var(--pink-medium);
-    background: var(--white);
-    color: var(--pink-punch);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-    cursor: pointer;
-    box-shadow: 0 4px 12px rgba(184, 74, 111, 0.18);
-    transition: background 0.2s ease, transform 0.2s ease;
-}
-.zoom-btn:hover, .zoom-btn:focus-visible { background: var(--pink-soft); transform: scale(1.08); outline: none; }
-.zoom-btn svg { width: 20px; height: 20px; }
-.photo-slot.no-img .zoom-btn { display: none; }
-
-/* Lightbox xem ảnh phóng to */
-.lightbox {
-    position: fixed;
-    inset: 0;
-    background: rgba(61, 35, 46, 0.85);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-    z-index: 5000;
-}
-.lightbox.open { display: flex; }
-.lightbox-fig {
-    margin: 0;
-    max-width: min(92vw, 1000px);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-}
-.lightbox-fig img {
-    max-width: 100%;
-    max-height: 80vh;
-    border-radius: 12px;
-    background: #fff;
-    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35);
-}
-.lightbox-fig figcaption { color: #fff; font-weight: 600; text-align: center; }
-.lightbox-close {
-    position: absolute;
-    top: 16px;
-    right: 16px;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    border: 0;
-    background: var(--white);
-    color: var(--pink-punch);
-    font-size: 1.6rem;
-    line-height: 1;
-    cursor: pointer;
-}
         /* === 2. CÁC KHOÁ CỦA NHƯ (TRANG CHỦ) === */
         .courses-box {
             background: var(--white);
@@ -1311,8 +1243,40 @@
 <main class="container">
     <!-- VIEW 1: TRANG CHỦ -->
     <div id="view-home" class="view-section active">
-        <!-- 1. VỀ GIÁO VIÊN -->
+               <!-- 1. VỀ GIÁO VIÊN -->
         <section id="about-teacher" class="section-block about-box">
+            <style>
+                /* Phóng to ảnh trong mục "Về giáo viên" */
+                #about-teacher .photo-slot { cursor: zoom-in; background: var(--white); }
+                #about-teacher .photo-slot.no-img { cursor: default; background: var(--pink-lightest); }
+                #about-teacher .photo-slot.doc img { object-fit: contain; background: #fff; }
+                #about-teacher .photo-slot:focus-visible { outline: 3px solid var(--pink-medium); outline-offset: 2px; }
+                #about-teacher .az-btn {
+                    position: absolute; right: 10px; bottom: 10px; z-index: 2;
+                    width: 40px; height: 40px; padding: 0; border-radius: 50%;
+                    border: 1.5px solid var(--pink-medium); background: var(--white); color: var(--pink-punch);
+                    display: flex; align-items: center; justify-content: center; cursor: pointer;
+                    box-shadow: 0 4px 12px rgba(184, 74, 111, 0.18);
+                    transition: background 0.2s ease, transform 0.2s ease;
+                }
+                #about-teacher .az-btn:hover, #about-teacher .az-btn:focus-visible { background: var(--pink-soft); transform: scale(1.08); outline: none; }
+                #about-teacher .az-btn svg { width: 20px; height: 20px; }
+                #about-teacher .photo-slot.no-img .az-btn { display: none; }
+                .az-lightbox {
+                    position: fixed; inset: 0; z-index: 5000; padding: 24px;
+                    background: rgba(61, 35, 46, 0.85);
+                    display: none; align-items: center; justify-content: center;
+                }
+                .az-lightbox.open { display: flex; }
+                .az-fig { margin: 0; max-width: min(92vw, 1000px); display: flex; flex-direction: column; align-items: center; gap: 12px; }
+                .az-fig img { max-width: 100%; max-height: 80vh; border-radius: 12px; background: #fff; box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35); }
+                .az-fig figcaption { color: #fff; font-weight: 600; text-align: center; }
+                .az-close {
+                    position: absolute; top: 16px; right: 16px; width: 44px; height: 44px;
+                    border: 0; border-radius: 50%; background: #fff; color: var(--pink-punch);
+                    font-size: 1.6rem; line-height: 1; cursor: pointer;
+                }
+            </style>
             <span class="eyebrow">1. Về giáo viên</span>
             <h2>Hi, mình là Như, và mình 👋</h2>
             <ul class="about-list">
@@ -1324,10 +1288,75 @@
             </ul>
             <p class="about-statement justify-text">Lớp học được triển khai dưới sự kết hợp của kiến thức và kinh nghiệm học/dạy tiếng Anh, cùng với trải nghiệm làm việc tại môi trường quốc tế, giúp học viên tiến bộ <span class="emph">THẬT SỰ</span> về kỹ năng giao tiếp thông qua giáo trình cập nhật mới và tài liệu thực tế, quan trọng hơn hết là vượt qua <span class="emph">NỖI SỢ</span> nói tiếng Anh 🌱.</p>
             <div class="photo-row">
-                <figure class="photo-item"><div class="photo-slot"><span>📷 Chèn hình bằng cấp</span><img src="images/about-degree.png" alt="Bằng cử nhân NNA – ĐH Quốc tế, ĐHQGTPHCM" loading="lazy" onerror="this.remove()"></div><figcaption>Bằng cử nhân NNA – IU, VNUHCMC</figcaption></figure>
-                <figure class="photo-item"><div class="photo-slot"><span>📷 Chèn hình chứng nhận IELTS 7.5</span><img src="images/about-certificate.png" alt="Chứng chỉ IELTS 7.5" loading="lazy" onerror="this.remove()"></div><figcaption>Chứng nhận IELTS 7.5</figcaption></figure>
-                <figure class="photo-item"><div class="photo-slot"><span>📷 Chèn hình lớp học</span><img src="images/about-teaching.png" alt="Hình ảnh lớp học (cắt từ recording)" loading="lazy" onerror="this.remove()"></div><figcaption>Lớp học</figcaption></figure>
+                <figure class="photo-item">
+                    <div class="photo-slot doc" tabindex="0" role="button" aria-label="Phóng to ảnh: Bằng cử nhân">
+                        <span>📷 Chèn hình bằng cấp</span>
+                        <img src="images/about-degree.png" alt="Bằng cử nhân NNA – ĐH Quốc tế, ĐHQGTPHCM" loading="lazy" onerror="this.closest('.photo-slot').classList.add('no-img'); this.remove()">
+                        <button type="button" class="az-btn" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+                    </div>
+                    <figcaption>Bằng cử nhân NNA – IU, VNUHCMC</figcaption>
+                </figure>
+                <figure class="photo-item">
+                    <div class="photo-slot doc" tabindex="0" role="button" aria-label="Phóng to ảnh: Chứng nhận IELTS 7.5">
+                        <span>📷 Chèn hình chứng nhận IELTS 7.5</span>
+                        <img src="images/about-certificate.png" alt="Chứng chỉ IELTS 7.5" loading="lazy" onerror="this.closest('.photo-slot').classList.add('no-img'); this.remove()">
+                        <button type="button" class="az-btn" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+                    </div>
+                    <figcaption>Chứng nhận IELTS 7.5</figcaption>
+                </figure>
+                <figure class="photo-item">
+                    <div class="photo-slot" tabindex="0" role="button" aria-label="Phóng to ảnh: Lớp học">
+                        <span>📷 Chèn hình lớp học</span>
+                        <img src="images/about-teaching.png" alt="Hình ảnh lớp học (cắt từ recording)" loading="lazy" onerror="this.closest('.photo-slot').classList.add('no-img'); this.remove()">
+                        <button type="button" class="az-btn" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+                    </div>
+                    <figcaption>Lớp học</figcaption>
+                </figure>
             </div>
+            <script>
+                (function () {
+                    var box, last;
+                    function build() {
+                        box = document.createElement('div');
+                        box.className = 'az-lightbox';
+                        box.setAttribute('role', 'dialog');
+                        box.setAttribute('aria-modal', 'true');
+                        box.setAttribute('aria-label', 'Xem ảnh phóng to');
+                        box.innerHTML = '<button type="button" class="az-close" aria-label="Đóng">×</button><figure class="az-fig"><img alt=""><figcaption></figcaption></figure>';
+                        document.body.appendChild(box);
+                        box.addEventListener('click', function (e) {
+                            if (e.target === box || e.target.classList.contains('az-close')) close();
+                        });
+                    }
+                    function open(slot) {
+                        var img = slot.querySelector('img');
+                        if (!img) return;
+                        if (!box) build();
+                        var fig = slot.closest('figure'), cap = fig && fig.querySelector('figcaption');
+                        var big = box.querySelector('img');
+                        big.src = img.currentSrc || img.src;
+                        big.alt = img.alt;
+                        box.querySelector('figcaption').textContent = cap ? cap.textContent : img.alt;
+                        box.classList.add('open');
+                        document.body.style.overflow = 'hidden';
+                        last = slot;
+                        box.querySelector('.az-close').focus();
+                    }
+                    function close() {
+                        if (!box) return;
+                        box.classList.remove('open');
+                        document.body.style.overflow = '';
+                        if (last) last.focus();
+                    }
+                    document.querySelectorAll('#about-teacher .photo-slot').forEach(function (s) {
+                        s.addEventListener('click', function () { open(s); });
+                        s.addEventListener('keydown', function (e) {
+                            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(s); }
+                        });
+                    });
+                    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+                })();
+            </script>
         </section>
         <!-- 2. CÁC KHOÁ CỦA NHƯ -->
         <section id="courses" class="section-block courses-box">

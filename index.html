@@ -504,6 +504,74 @@
             font-weight: 600;
             margin-top: 8px;
         }
+        .photo-slot { cursor: zoom-in; background: var(--white); }
+.photo-slot.no-img { cursor: default; background: var(--pink-lightest); }
+.photo-slot.doc img { object-fit: contain; background: #fff; }
+.zoom-btn {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    z-index: 2;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1.5px solid var(--pink-medium);
+    background: var(--white);
+    color: var(--pink-punch);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(184, 74, 111, 0.18);
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+.zoom-btn:hover, .zoom-btn:focus-visible { background: var(--pink-soft); transform: scale(1.08); outline: none; }
+.zoom-btn svg { width: 20px; height: 20px; }
+.photo-slot.no-img .zoom-btn { display: none; }
+
+/* Lightbox xem ảnh phóng to */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(61, 35, 46, 0.85);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    z-index: 5000;
+}
+.lightbox.open { display: flex; }
+.lightbox-fig {
+    margin: 0;
+    max-width: min(92vw, 1000px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+.lightbox-fig img {
+    max-width: 100%;
+    max-height: 80vh;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35);
+}
+.lightbox-fig figcaption { color: #fff; font-weight: 600; text-align: center; }
+.lightbox-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 0;
+    background: var(--white);
+    color: var(--pink-punch);
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+}
         /* === 2. CÁC KHOÁ CỦA NHƯ (TRANG CHỦ) === */
         .courses-box {
             background: var(--white);

@@ -2118,39 +2118,160 @@
                 <div class="info-card">
                     <h3>Giảng dạy &amp; Phát triển học liệu</h3>
                     <ul class="benefit-list">
-                        <li>• <strong>Giáo viên tiếng Anh tự do (04/2024 – Hiện tại):</strong> Dạy phát âm, giao tiếp và tiếng Anh công sở trực tuyến; thiết kế giáo trình và tổ chức workshop cộng đồng.</li>
-                        <li>• <strong>Giáo viên &amp; R&amp;D | Trung tâm Ngoại ngữ Pasal (2019 – 01/2024):</strong> Đứng lớp cho người đi làm - sinh viên, tham gia xây dựng chương trình phản xạ và hỗ trợ đào tạo giảng viên mới.</li>
+                        <li>• <strong>Giáo viên tiếng Anh tự do (04/2024 – Hiện tại):</strong> Dạy phát âm, giao tiếp và tiếng Anh ứng dụng trực tuyến cho sinh viên - người đi làm; thiết kế giáo trình và tổ chức workshop tiếng Anh cộng đồng.</li>
+                        <li>• <strong>Giáo viên &amp; R&amp;D | Trung tâm Ngoại ngữ Pasal (08/2019 – 01/2024):</strong> Đứng lớp về tiếng Anh giao tiếp cho sinh viên - người đi làm, tham gia xây dựng chương trình phản xạ và hỗ trợ đào tạo giảng viên mới.</li>
+                        <li>• <strong>Gia sư tiếng Anh (12/2019 - 02/2022):</strong> Giảng dạy tiếng Anh cho học sinh cấp 1-2, kèm luyện thi và thực hành giao tiếp ứng dụng.</li>
                     </ul>
                 </div>
                 <div class="info-card">
                     <h3>Bằng cấp &amp; Chứng chỉ</h3>
                     <ul class="benefit-list">
-                        <li>• <strong>Cử nhân Ngôn ngữ Anh</strong> — Đại học Quốc tế, ĐHQG-HCM.</li>
-                        <li>• <strong>IELTS Academic 7.5</strong> (Speaking 7.5).</li>
+                        <li>• <strong>Cử nhân Ngôn ngữ Anh</strong> — Đại học Quốc tế, ĐHQG-TP.HCM.</li>
+                        <li>• <strong>Chứng chỉ IELTS học thuật (Academic) - Overall 7.5</strong> (Speaking 7.5).</li>
                         <li>• <strong>Chứng chỉ TESOL 120h</strong>.</li>
                     </ul>
                 </div>
             </div>
         </section>
-        <section class="section-block">
-            <h2 class="section-heading">Chuỗi Workshop IPA 101 &amp; Cộng đồng</h2>
-            <div class="grid-3">
-                <div class="info-card">
-                    <strong>25/12/2025 • 10 đăng ký</strong>
-                    <h4>Workshop IPA 101: Series 01</h4>
-                    <p style="margin: 0;">Làm quen và xây nền bảng IPA cho người học phát âm.</p>
+        <section class="section-block ipa-timeline-section">
+            <style>
+                .ipa-timeline-section .ipa-timeline {
+                    position: relative;
+                    display: grid;
+                    grid-template-columns: repeat(3, minmax(0, 1fr));
+                    gap: 24px;
+                    padding-top: 34px;
+                }
+                .ipa-timeline-section .ipa-timeline::before {
+                    content: "";
+                    position: absolute;
+                    top: 11px;
+                    left: calc(100% / 6);
+                    right: calc(100% / 6);
+                    height: 3px;
+                    background: linear-gradient(90deg, var(--pink-medium, #f3bfd0), var(--pink-punch, #b84a6f), var(--pink-medium, #f3bfd0));
+                    border-radius: 999px;
+                    transform: scaleX(0);
+                    transform-origin: left center;
+                    transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+                }
+                .ipa-timeline-section.is-visible .ipa-timeline::before {
+                    transform: scaleX(1);
+                }
+                .ipa-timeline-section .ipa-step {
+                    position: relative;
+                    opacity: 0;
+                    transform: translateX(-32px);
+                    transition: opacity 0.6s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+                }
+                .ipa-timeline-section.is-visible .ipa-step {
+                    opacity: 1;
+                    transform: translateX(0);
+                }
+                .ipa-timeline-section.is-visible .ipa-step:nth-child(1) { transition-delay: 0.12s; }
+                .ipa-timeline-section.is-visible .ipa-step:nth-child(2) { transition-delay: 0.30s; }
+                .ipa-timeline-section.is-visible .ipa-step:nth-child(3) { transition-delay: 0.48s; }
+                .ipa-timeline-section .ipa-step::before {
+                    content: "";
+                    position: absolute;
+                    top: -31px;
+                    left: 50%;
+                    width: 15px;
+                    height: 15px;
+                    border-radius: 50%;
+                    background: var(--pink-punch, #b84a6f);
+                    border: 3px solid var(--white, #fff);
+                    box-shadow: 0 0 0 2px var(--pink-punch, #b84a6f);
+                    transform: translateX(-50%) scale(0.4);
+                    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+                    z-index: 2;
+                }
+                .ipa-timeline-section.is-visible .ipa-step:nth-child(1)::before { transition-delay: 0.15s; transform: translateX(-50%) scale(1); }
+                .ipa-timeline-section.is-visible .ipa-step:nth-child(2)::before { transition-delay: 0.33s; transform: translateX(-50%) scale(1); }
+                .ipa-timeline-section.is-visible .ipa-step:nth-child(3)::before { transition-delay: 0.51s; transform: translateX(-50%) scale(1); }
+                .ipa-timeline-section .info-card {
+                    height: 100%;
+                }
+                @media (max-width: 768px) {
+                    .ipa-timeline-section .ipa-timeline {
+                        grid-template-columns: 1fr;
+                        padding-top: 0;
+                        padding-left: 28px;
+                    }
+                    .ipa-timeline-section .ipa-timeline::before {
+                        top: 16px;
+                        bottom: 16px;
+                        left: 9px;
+                        right: auto;
+                        width: 3px;
+                        height: auto;
+                        transform: scaleY(0);
+                        transform-origin: top center;
+                    }
+                    .ipa-timeline-section.is-visible .ipa-timeline::before {
+                        transform: scaleY(1);
+                    }
+                    .ipa-timeline-section .ipa-step::before {
+                        top: 22px;
+                        left: -28px;
+                        transform: translateY(-50%) scale(0.4);
+                    }
+                    .ipa-timeline-section.is-visible .ipa-step::before {
+                        transform: translateY(-50%) scale(1);
+                    }
+                }
+                @media (prefers-reduced-motion: reduce) {
+                    .ipa-timeline-section .ipa-timeline::before,
+                    .ipa-timeline-section .ipa-step,
+                    .ipa-timeline-section .ipa-step::before {
+                        transition: none;
+                        transform: none;
+                        opacity: 1;
+                    }
+                }
+            </style>
+            <h2 class="section-heading">Chuỗi workshop IPA cộng đồng</h2>
+            <div class="ipa-timeline">
+                <div class="ipa-step">
+                    <div class="info-card">
+                        <strong>25/12/2025 • 10 đăng ký</strong>
+                        <h4>Workshop IPA 101: Series 01</h4>
+                        <p style="margin: 0;">Làm quen và xây nền bảng IPA cho người học phát âm.</p>
+                    </div>
                 </div>
-                <div class="info-card">
-                    <strong>06/02/2026 • 40 đăng ký</strong>
-                    <h4>Workshop IPA 101: Series 02</h4>
-                    <p style="margin: 0;">Rèn luyện phát âm và chia sẻ nguồn tài liệu tự học chất lượng.</p>
+                <div class="ipa-step">
+                    <div class="info-card">
+                        <strong>06/02/2026 • 40 đăng ký</strong>
+                        <h4>Workshop IPA 101: Series 02</h4>
+                        <p style="margin: 0;">Rèn luyện phát âm và chia sẻ nguồn tài liệu tự học chất lượng.</p>
+                    </div>
                 </div>
-                <div class="info-card">
-                    <strong>26/07/2026 • 60 đăng ký</strong>
-                    <h4>Workshop IPA 101: Series 03</h4>
-                    <p style="margin: 0;">Củng cố kỹ năng IPA, phát âm và tư duy học tiếng Anh giao tiếp bền vững.</p>
+                <div class="ipa-step">
+                    <div class="info-card">
+                        <strong>26/07/2026 • 60 đăng ký</strong>
+                        <h4>Workshop IPA 101: Series 03</h4>
+                        <p style="margin: 0;">Củng cố kỹ năng IPA, phát âm và tư duy học tiếng Anh giao tiếp bền vững.</p>
+                    </div>
                 </div>
             </div>
+            <script>
+                (function () {
+                    var sec = document.currentScript.closest('.ipa-timeline-section');
+                    if (!sec) return;
+                    function reveal() { sec.classList.add('is-visible'); }
+                    if (!('IntersectionObserver' in window)) { reveal(); return; }
+                    var io = new IntersectionObserver(function (entries) {
+                        entries.forEach(function (entry) {
+                            if (entry.isIntersecting) { reveal(); io.disconnect(); }
+                        });
+                    }, { threshold: 0.2 });
+                    io.observe(sec);
+                    setTimeout(function () {
+                        var rect = sec.getBoundingClientRect();
+                        if (rect.top < window.innerHeight) reveal();
+                    }, 600);
+                })();
+            </script>
         </section>
         <section class="section-block">
             <h2 class="section-heading">Khoảnh khắc lớp học</h2>
